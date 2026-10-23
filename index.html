@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn Thi Sát Hạch Lái Xe Ô Tô B1 - Bộ 600 Câu Mới Nhất</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER
+       ====================================================================== -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-area" data-view-target="home">
+        <div class="logo-icon">
+          <i class="fa-solid fa-car"></i>
+        </div>
+        <div class="logo-title">
+          <h1>ÔN THI BẰNG LÁI XE B1 <span class="badge-tag">600 CÂU 2025-2026</span></h1>
+          <p>Phần mềm ôn luyện và thi thử lý thuyết sát hạch chuẩn Cục CSGT & BGTVT</p>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-btn active" data-view-target="home">
+          <i class="fa-solid fa-house"></i>
+          <span>Trang chủ</span>
+        </button>
+        <button class="nav-btn" data-view-target="exam">
+          <i class="fa-solid fa-stopwatch"></i>
+          <span>Thi thử sát hạch</span>
+        </button>
+        <button class="nav-btn" data-view-target="practice">
+          <i class="fa-solid fa-book-open"></i>
+          <span>Ôn tập 600 câu</span>
+        </button>
+        <button class="nav-btn" data-view-target="tips">
+          <i class="fa-solid fa-lightbulb"></i>
+          <span>Mẹo ghi nhớ</span>
+        </button>
+        <button class="nav-btn" data-view-target="signs">
+          <i class="fa-solid fa-signs-post"></i>
+          <span>Biển báo</span>
+        </button>
+        <button class="nav-btn" data-view-target="stats">
+          <i class="fa-solid fa-chart-simple"></i>
+          <span>Tiến độ & Lịch sử</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle-btn" id="theme-toggle-btn" title="Chuyển chế độ Sáng / Tối">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       MAIN CONTENT CONTAINER
+       ====================================================================== -->
+  <main class="main-wrapper">
+
+    <!-- VIEW 1: HOME DASHBOARD -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-banner">
+        <div class="hero-text">
+          <h2>Sẵn sàng chinh phục bằng lái xe B1!</h2>
+          <p>Hệ thống 600 câu hỏi sát hạch lý thuyết lái xe ô tô hạng B1 cập nhật mới nhất theo Luật Trật tự ATGT đường bộ. Tích hợp đầy đủ hình ảnh biển báo, sa hình độ phân giải cao, 60 câu điểm liệt và bộ 20 đề thi chuẩn.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="ExamEngine.startRandomExam()">
+              <i class="fa-solid fa-shuffle"></i> Thi thử ngẫu nhiên ngay
+            </button>
+            <button class="btn btn-secondary" onclick="PracticeEngine.setFilter('critical'); App.switchView('practice');">
+              <i class="fa-solid fa-triangle-exclamation"></i> Luyện 60 câu điểm liệt
+            </button>
+            <button class="btn btn-secondary" onclick="App.switchView('tips')">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Xem mẹo thi nhanh
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="dashboard-grid">
+        <div class="stat-card" onclick="PracticeEngine.setFilter('all'); App.switchView('practice');">
+          <div class="stat-icon blue">
+            <i class="fa-solid fa-list-check"></i>
+          </div>
+          <div class="stat-info">
+            <h4>Tiến độ ôn tập</h4>
+            <div class="stat-value" id="dash-stat-answered">0 / 600</div>
+            <div class="stat-desc">Câu hỏi đã làm</div>
+          </div>
+        </div>
+
+        <div class="stat-card" onclick="PracticeEngine.setFilter('critical'); App.switchView('practice');">
+          <div class="stat-icon red">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <div class="stat-info">
+            <h4>Câu điểm liệt</h4>
+            <div class="stat-value" id="dash-stat-crit">0 / 60</div>
+            <div class="stat-desc">Đã làm đúng (Không được sai)</div>
+          </div>
+        </div>
+
+        <div class="stat-card" onclick="PracticeEngine.setFilter('mistakes'); App.switchView('practice');">
+          <div class="stat-icon purple">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </div>
+          <div class="stat-info">
+            <h4>Sổ tay câu sai</h4>
+            <div class="stat-value" id="dash-stat-mistakes">0 câu</div>
+            <div class="stat-desc">Bấm để ôn lại ngay</div>
+          </div>
+        </div>
+
+        <div class="stat-card" onclick="App.switchView('stats')">
+          <div class="stat-icon green">
+            <i class="fa-solid fa-trophy"></i>
+          </div>
+          <div class="stat-info">
+            <h4>Tỷ lệ thi đỗ</h4>
+            <div class="stat-value" id="dash-stat-pass-rate">0%</div>
+            <div class="stat-desc">Điểm sát hạch B1 (>= 27/30)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Learning Modules -->
+      <div class="section-title-box">
+        <h3><i class="fa-solid fa-graduation-cap" style="color: var(--primary);"></i> Chuyên mục ôn tập theo chương</h3>
+        <span style="font-size: 0.9rem; color: var(--text-muted);">Trọn bộ 600 câu hỏi sát hạch</span>
+      </div>
+
+      <div class="cards-grid-2">
+        <div class="feature-box" style="cursor: pointer;" onclick="PracticeEngine.setFilter('ch1'); App.switchView('practice');">
+          <div style="display: flex; gap: 14px; align-items: center;">
+            <div style="width: 46px; height: 46px; border-radius: var(--radius-md); background: #dbeafe; color: #1d4ed8; display: flex; align-items: center; justify-content: center; font-size: 20px;">
+              <i class="fa-solid fa-book-bookmark"></i>
+            </div>
+            <div>
+              <h4 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 2px;">Chương 1: Quy định chung & Quy tắc giao thông</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">180 câu hỏi (Gồm 50 câu điểm liệt)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-box" style="cursor: pointer;" onclick="PracticeEngine.setFilter('ch2'); App.switchView('practice');">
+          <div style="display: flex; gap: 14px; align-items: center;">
+            <div style="width: 46px; height: 46px; border-radius: var(--radius-md); background: #fef3c7; color: #d97706; display: flex; align-items: center; justify-content: center; font-size: 20px;">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div>
+              <h4 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 2px;">Chương 2: Văn hóa & Đạo đức lái xe, PCCC</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">25 câu hỏi (Gồm 1 câu điểm liệt)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-box" style="cursor: pointer;" onclick="PracticeEngine.setFilter('ch3'); App.switchView('practice');">
+          <div style="display: flex; gap: 14px; align-items: center;">
+            <div style="width: 46px; height: 46px; border-radius: var(--radius-md); background: #dcfce7; color: #15803d; display: flex; align-items: center; justify-content: center; font-size: 20px;">
+              <i class="fa-solid fa-gauge"></i>
+            </div>
+            <div>
+              <h4 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 2px;">Chương 3: Kỹ thuật lái xe ô tô</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">58 câu hỏi (Gồm 9 câu điểm liệt)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-box" style="cursor: pointer;" onclick="PracticeEngine.setFilter('ch4'); App.switchView('practice');">
+          <div style="display: flex; gap: 14px; align-items: center;">
+            <div style="width: 46px; height: 46px; border-radius: var(--radius-md); background: #f3e8ff; color: #7e22ce; display: flex; align-items: center; justify-content: center; font-size: 20px;">
+              <i class="fa-solid fa-screwdriver-wrench"></i>
+            </div>
+            <div>
+              <h4 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 2px;">Chương 4: Cấu tạo & Sửa chữa xe ô tô</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">37 câu hỏi cấu tạo động cơ, phanh, lốp...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-box" style="cursor: pointer;" onclick="PracticeEngine.setFilter('ch5'); App.switchView('practice');">
+          <div style="display: flex; gap: 14px; align-items: center;">
+            <div style="width: 46px; height: 46px; border-radius: var(--radius-md); background: #fee2e2; color: #b91c1c; display: flex; align-items: center; justify-content: center; font-size: 20px;">
+              <i class="fa-solid fa-signs-post"></i>
+            </div>
+            <div>
+              <h4 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 2px;">Chương 5: Hệ thống biển báo hiệu đường bộ</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">185 câu hỏi kèm hình ảnh minh họa sắc nét</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-box" style="cursor: pointer;" onclick="PracticeEngine.setFilter('ch6'); App.switchView('practice');">
+          <div style="display: flex; gap: 14px; align-items: center;">
+            <div style="width: 46px; height: 46px; border-radius: var(--radius-md); background: #ccfbf1; color: #0f766e; display: flex; align-items: center; justify-content: center; font-size: 20px;">
+              <i class="fa-solid fa-car-burst"></i>
+            </div>
+            <div>
+              <h4 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 2px;">Chương 6: Giải thế sa hình & Xử lý tình huống</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">115 câu sa hình kèm hình ảnh trực quan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: EXAM LIST -->
+    <section id="view-exam" class="view-section">
+      <div class="section-title-box">
+        <div>
+          <h3><i class="fa-solid fa-stopwatch" style="color: var(--primary);"></i> Bộ đề thi sát hạch lý thuyết Hạng B1</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+            Mỗi đề gồm <strong>30 câu hỏi</strong>, thời gian làm bài <strong>20 phút</strong>. Đạt khi đúng từ <strong>27/30 câu</strong> trở lên và <strong>KHÔNG ĐƯỢC SAI CÂU ĐIỂM LIỆT</strong>.
+          </p>
+        </div>
+        <button class="btn btn-primary" onclick="ExamEngine.startRandomExam()">
+          <i class="fa-solid fa-shuffle"></i> Tạo Đề Ngẫu Nhiên
+        </button>
+      </div>
+
+      <div class="exam-list-container" id="exam-list-grid">
+        <!-- Rendered by js/exam.js -->
+      </div>
+    </section>
+
+    <!-- VIEW 3: ACTIVE EXAM SESSION -->
+    <section id="view-exam-active" class="view-section">
+      <div class="exam-active-layout">
+        
+        <!-- Left: Question & Answers Panel -->
+        <div class="exam-main-panel">
+          <div class="exam-top-bar">
+            <div class="exam-title-meta">
+              <h3 id="exam-active-title">Đề thi sát hạch</h3>
+              <div style="display: flex; align-items: center; margin-top: 4px;">
+                <span id="exam-q-counter" style="font-size: 0.9rem; font-weight: 700; color: var(--primary);">Câu 1 / 30</span>
+                <span id="exam-q-crit-badge" class="badge-crit" style="display: none;">
+                  <i class="fa-solid fa-triangle-exclamation"></i> CÂU ĐIỂM LIỆT
+                </span>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div class="timer-box" id="exam-timer">
+                <i class="fa-regular fa-clock"></i> 20:00
+              </div>
+              <button class="btn btn-danger" onclick="ExamEngine.confirmSubmit()">
+                <i class="fa-solid fa-paper-plane"></i> Nộp bài
+              </button>
+            </div>
+          </div>
+
+          <div class="question-body">
+            <div class="q-text" id="exam-q-text">Đang tải câu hỏi...</div>
+
+            <!-- Optional Image -->
+            <div class="q-image-container" id="exam-q-image-box" style="display: none;">
+              <img id="exam-q-img" src="" alt="Hình minh họa" />
+              <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> Nhấp vào ảnh để phóng to
+              </div>
+            </div>
+
+            <!-- Options 1, 2, 3, 4 -->
+            <div class="options-list" id="exam-options-list"></div>
+          </div>
+
+          <!-- Bottom Navigation -->
+          <div class="exam-nav-bar">
+            <button class="btn btn-outline" id="exam-prev-btn" onclick="ExamEngine.prevQuestion()">
+              <i class="fa-solid fa-arrow-left"></i> Câu trước (A)
+            </button>
+
+            <div class="exam-nav-center">
+              <button class="btn btn-outline" id="exam-flag-btn" onclick="ExamEngine.toggleFlag(ExamEngine.activeExam.currentIdx)">
+                <i class="fa-regular fa-flag"></i> Đặt cờ (F)
+              </button>
+            </div>
+
+            <button class="btn btn-primary" id="exam-next-btn" onclick="ExamEngine.nextQuestion()">
+              Câu tiếp theo (D) <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Matrix of 30 questions -->
+        <div class="exam-side-panel">
+          <div class="matrix-header">
+            <h4>Bảng câu hỏi (30 câu)</h4>
+            <p>Bấm số câu để chuyển nhanh</p>
+          </div>
+
+          <div class="question-grid" id="exam-question-grid"></div>
+
+          <div class="matrix-legend">
+            <div class="legend-item">
+              <div class="legend-dot done"></div>
+              <span>Đã trả lời</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot empty"></div>
+              <span>Chưa trả lời</span>
+            </div>
+            <div class="legend-item">
+              <span>🚩</span>
+              <span>Đã cắm cờ (cần xem lại)</span>
+            </div>
+            <div class="legend-item">
+              <span>⚠️</span>
+              <span>Câu hỏi điểm liệt</span>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-subtle); padding: 12px; border-radius: var(--radius-md); font-size: 0.8rem; color: var(--text-muted);">
+            <strong>Phím tắt hữu ích:</strong><br>
+            • Phím <strong>1, 2, 3, 4</strong>: Chọn đáp án<br>
+            • Phím <strong>Mũi tên</strong> / <strong>A, D</strong>: Trước / Sau<br>
+            • Phím <strong>F</strong>: Cắm cờ câu hỏi<br>
+            • Phím <strong>Ctrl + Enter</strong>: Nộp bài
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VIEW 4: EXAM RESULT -->
+    <section id="view-exam-result" class="view-section">
+      <div class="result-card" id="exam-result-card">
+        <div class="result-badge-icon" id="exam-result-badge">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h2 id="exam-result-title">KẾT QUẢ THI SÁT HẠCH</h2>
+
+        <div id="exam-result-alert" class="result-critical-alert" style="display: none;"></div>
+
+        <div class="result-stats-row">
+          <div class="result-stat-item">
+            <h5>Điểm số</h5>
+            <div class="val" id="res-score">0 / 30</div>
+          </div>
+          <div class="result-stat-item">
+            <h5>Thời gian</h5>
+            <div class="val" id="res-time">0m 0s</div>
+          </div>
+          <div class="result-stat-item">
+            <h5>Số câu đúng</h5>
+            <div class="val" id="res-correct" style="color: var(--success);">0</div>
+          </div>
+          <div class="result-stat-item">
+            <h5>Số câu sai</h5>
+            <div class="val" id="res-wrong" style="color: var(--danger);">0</div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn btn-primary" onclick="ExamEngine.startRandomExam()">
+            <i class="fa-solid fa-rotate-right"></i> Thi đề ngẫu nhiên khác
+          </button>
+          <button class="btn btn-outline" onclick="App.switchView('exam')">
+            <i class="fa-solid fa-list"></i> Danh sách bộ đề
+          </button>
+          <button class="btn btn-outline" onclick="App.switchView('home')">
+            <i class="fa-solid fa-house"></i> Về trang chủ
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Review List -->
+      <div class="section-title-box">
+        <h3><i class="fa-solid fa-list-check" style="color: var(--primary);"></i> Chi tiết bài làm và giải thích đáp án</h3>
+      </div>
+      <div id="exam-review-questions-list"></div>
+    </section>
+
+    <!-- VIEW 5: PRACTICE / STUDY MODE -->
+    <section id="view-practice" class="view-section">
+      <div class="practice-filters-bar">
+        <div class="filter-group">
+          <label style="font-weight: 700; font-size: 0.9rem;">Chủ đề ôn luyện:</label>
+          <select id="practice-filter-select" class="filter-select">
+            <option value="all">Tất cả 600 câu hỏi</option>
+            <option value="critical">⚠️ 60 Câu hỏi điểm liệt (Bắt buộc đúng)</option>
+            <option value="ch1">Chương 1: Quy tắc giao thông (180 câu)</option>
+            <option value="ch2">Chương 2: Văn hóa & Đạo đức (25 câu)</option>
+            <option value="ch3">Chương 3: Kỹ thuật lái xe (58 câu)</option>
+            <option value="ch4">Chương 4: Cấu tạo & Sửa chữa (37 câu)</option>
+            <option value="ch5">Chương 5: Báo hiệu đường bộ (185 câu)</option>
+            <option value="ch6">Chương 6: Thế sa hình (115 câu)</option>
+            <option value="mistakes">❌ Sổ tay câu làm sai</option>
+            <option value="bookmarks">⭐ Câu hỏi đã đánh dấu sao</option>
+          </select>
+
+          <label style="font-weight: 700; font-size: 0.9rem; margin-left: 10px;">Chuyển câu:</label>
+          <select id="practice-jump-select" class="filter-select" onchange="PracticeEngine.jumpToIndex(parseInt(this.value))"></select>
+        </div>
+
+        <div class="filter-group">
+          <div class="search-input-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="practice-search-input" placeholder="Tìm kiếm từ khóa hoặc số câu...">
+          </div>
+
+          <label class="toggle-switch-label">
+            <input type="checkbox" id="instant-feedback-toggle" checked style="width: 16px; height: 16px; cursor: pointer;">
+            <span>Hiện giải thích ngay</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Practice Question Panel -->
+      <div class="exam-main-panel" id="practice-question-panel">
+        <div class="exam-top-bar">
+          <div class="exam-title-meta">
+            <h3 id="practice-q-chapter">Chương 1: Quy tắc giao thông</h3>
+            <div style="display: flex; align-items: center; margin-top: 4px;">
+              <span id="practice-q-counter" style="font-size: 0.9rem; font-weight: 700; color: var(--primary);">Câu 1 / 600</span>
+              <span id="practice-q-crit-badge" class="badge-crit" style="display: none;">
+                <i class="fa-solid fa-triangle-exclamation"></i> CÂU ĐIỂM LIỆT
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <button class="btn btn-outline" id="practice-star-btn" onclick="PracticeEngine.toggleCurrentBookmark()">
+              <i class="fa-regular fa-star"></i> Lưu câu (S)
+            </button>
+          </div>
+        </div>
+
+        <div class="question-body">
+          <div class="q-text" id="practice-q-text">Đang tải câu hỏi...</div>
+
+          <div class="q-image-container" id="practice-q-image-box" style="display: none;">
+            <img id="practice-q-img" src="" alt="Hình minh họa" />
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">
+              <i class="fa-solid fa-magnifying-glass-plus"></i> Nhấp vào ảnh để phóng to
+            </div>
+          </div>
+
+          <div class="options-list" id="practice-options-list"></div>
+
+          <!-- Explanation box -->
+          <div class="explanation-box" id="practice-explanation-box" style="display: none;"></div>
+        </div>
+
+        <div class="exam-nav-bar">
+          <button class="btn btn-outline" id="practice-prev-btn" onclick="PracticeEngine.prev()">
+            <i class="fa-solid fa-arrow-left"></i> Câu trước (A)
+          </button>
+          <div style="font-size: 0.85rem; color: var(--text-muted);">
+            Phím tắt: <strong>1, 2, 3, 4</strong> chọn đáp án | <strong>A/D</strong> qua câu
+          </div>
+          <button class="btn btn-primary" id="practice-next-btn" onclick="PracticeEngine.next()">
+            Câu tiếp theo (D) <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty state if search or filter has no items -->
+      <div id="practice-empty-state" class="feature-box" style="display: none; text-align: center; padding: 48px;">
+        <i class="fa-solid fa-circle-info" style="font-size: 40px; color: var(--text-muted); margin-bottom: 12px;"></i>
+        <h4>Không tìm thấy câu hỏi phù hợp!</h4>
+        <p style="color: var(--text-muted); margin-top: 4px;">Hãy thử chọn bộ lọc khác hoặc kiểm tra lại từ khóa tìm kiếm.</p>
+      </div>
+    </section>
+
+    <!-- VIEW 6: TIPS / CHEATSHEET -->
+    <section id="view-tips" class="view-section">
+      <div class="section-title-box">
+        <div>
+          <h3><i class="fa-solid fa-lightbulb" style="color: var(--warning);"></i> Cẩm nang Mẹo thi lý thuyết sát hạch B1</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+            Tổng hợp các mẹo chọn nhanh, công thức tính toán và thần chú sa hình giúp bạn làm bài tự tin và chính xác tuyệt đối.
+          </p>
+        </div>
+      </div>
+
+      <div class="tips-grid" id="tips-grid-container">
+        <!-- Rendered by js/app.js -->
+      </div>
+    </section>
+
+    <!-- VIEW 7: TRAFFIC SIGNS CATALOG -->
+    <section id="view-signs" class="view-section">
+      <div class="section-title-box">
+        <div>
+          <h3><i class="fa-solid fa-signs-post" style="color: var(--primary);"></i> Tra cứu Biển báo hiệu đường bộ</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+            Hệ thống biển báo chuẩn Quy chuẩn Quốc gia QCVN 41:2019/BGTVT kèm mẹo nhớ.
+          </p>
+        </div>
+
+        <div class="search-input-box" style="width: 280px;">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="signs-search-input" placeholder="Tìm tên biển hoặc mã (VD: P.102)...">
+        </div>
+      </div>
+
+      <div class="signs-filter-tabs">
+        <button class="sign-tab-btn active" data-cat="all" onclick="App.filterSigns('all')">Tất cả biển báo</button>
+        <button class="sign-tab-btn" data-cat="cam" onclick="App.filterSigns('cam')">Biển báo cấm (P)</button>
+        <button class="sign-tab-btn" data-cat="nguyhiem" onclick="App.filterSigns('nguyhiem')">Biển nguy hiểm (W)</button>
+        <button class="sign-tab-btn" data-cat="hieulenh" onclick="App.filterSigns('hieulenh')">Biển hiệu lệnh (R)</button>
+        <button class="sign-tab-btn" data-cat="chidan" onclick="App.filterSigns('chidan')">Biển chỉ dẫn (I)</button>
+      </div>
+
+      <div class="signs-grid" id="signs-catalog-grid">
+        <!-- Rendered by js/app.js -->
+      </div>
+    </section>
+
+    <!-- VIEW 8: PROGRESS & STATS -->
+    <section id="view-stats" class="view-section">
+      <div class="section-title-box">
+        <div>
+          <h3><i class="fa-solid fa-chart-simple" style="color: var(--primary);"></i> Thống kê tiến độ & Lịch sử thi thử</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+            Theo dõi chi tiết các lần thi thử sát hạch và quản lý dữ liệu ôn tập trên máy tính của bạn.
+          </p>
+        </div>
+
+        <button class="btn btn-outline" style="color: var(--danger); border-color: var(--danger);" onclick="App.resetAllData()">
+          <i class="fa-solid fa-trash-can"></i> Đặt lại toàn bộ dữ liệu
+        </button>
+      </div>
+
+      <div class="feature-box" style="margin-bottom: 24px; overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border-color); color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase;">
+              <th style="padding: 12px 14px;">#</th>
+              <th style="padding: 12px 14px;">Đề thi</th>
+              <th style="padding: 12px 14px;">Điểm số</th>
+              <th style="padding: 12px 14px;">Kết quả</th>
+              <th style="padding: 12px 14px;">Thời gian làm bài</th>
+              <th style="padding: 12px 14px;">Ngày giờ thi</th>
+            </tr>
+          </thead>
+          <tbody id="stats-history-tbody">
+            <!-- Rendered by js/app.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       LIGHTBOX MODAL (IMAGE ZOOM)
+       ====================================================================== -->
+  <div class="lightbox-modal" id="app-lightbox-modal">
+    <div class="lightbox-content">
+      <button class="lightbox-close-btn" onclick="App.closeLightbox()">&times;</button>
+      <img id="app-lightbox-img" src="" alt="Hình ảnh phóng to" />
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div>
+        <strong>Phần mềm Ôn Thi Sát Hạch Lái Xe Ô Tô Hạng B1</strong> • Dữ liệu 600 câu hỏi chuẩn Việt Nam
+      </div>
+      <div>
+        Chạy hoàn toàn cục bộ (Local Offline) • Lưu trữ trình duyệt LocalStorage
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       SCRIPTS (DATA & ENGINES)
+       ====================================================================== -->
+  <script src="data/questions.js"></script>
+  <script src="data/prebuilt_exams.js"></script>
+  <script src="data/tips.js"></script>
+  <script src="data/signs.js"></script>
+  <script src="js/exam.js"></script>
+  <script src="js/practice.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
