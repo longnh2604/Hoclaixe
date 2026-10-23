@@ -83,7 +83,20 @@ python server.py
    * Phím `S`: Lưu câu hỏi vào danh sách sao (khi ở chế độ ôn tập).
    * Phím `Ctrl + Enter`: Nộp bài thi.
 
-7. **Giao diện hiện đại & Lưu trữ tự động:**
+7. **Trợ lý Giọng nói Tiếng Việt (Voice Control):**
+   * Tự động nhận diện khẩu lệnh tiếng Việt qua Micro (trên Chrome / Edge) mà không cần chạm tay vào chuột hay bàn phím:
+     * *"Một"* / *"Đáp án 1"* / *"Chọn một"*: Tích chọn đáp án 1.
+     * *"Hai"* / *"Đáp án 2"* / *"Chọn hai"*: Tích chọn đáp án 2.
+     * *"Ba"* / *"Đáp án 3"* / *"Chọn ba"*: Tích chọn đáp án 3.
+     * *"Bốn"* / *"Đáp án 4"* / *"Chọn bốn"*: Tích chọn đáp án 4.
+     * *"Tiếp theo"* / *"Câu tiếp"* / *"Tiếp"*: Chuyển sang câu sau.
+     * *"Quay lại"* / *"Lùi lại"* / *"Câu trước"*: Quay về câu trước.
+     * *"Câu 15"* / *"Chuyển câu 8"*: Nhảy nhanh tới câu hỏi tương ứng.
+     * *"Cắm cờ"* / *"Đánh dấu"*: Cắm cờ câu hỏi phân vân.
+     * *"Nộp bài"* / *"Chấm điểm"*: Bật bảng xác nhận nộp bài thi.
+   * Có thanh widget nổi hiển thị sóng âm và từ ngữ vừa nói theo thời gian thực kèm âm thanh phản hồi nhẹ.
+
+8. **Giao diện hiện đại & Lưu trữ tự động:**
    * Hỗ trợ chế độ **Sáng / Tối (Light / Dark Mode)** bảo vệ mắt khi học ban đêm.
    * Tự động lưu tiến độ vào trình duyệt (LocalStorage), không bị mất dữ liệu khi tắt máy.
 
@@ -98,11 +111,12 @@ d:\Hoclaixe\
 ├── chay_ung_dung.bat     # File bấm đúp khởi chạy trên Windows
 ├── README.md             # Tài liệu hướng dẫn sử dụng
 ├── css/
-│   └── styles.css        # Giao diện, hiệu ứng, Dark/Light mode
+│   └── styles.css        # Giao diện, hiệu ứng, Dark/Light mode, Voice Widget
 ├── js/
 │   ├── app.js            # Điều hướng, lưu trữ tiến độ LocalStorage, quản lý chung
 │   ├── exam.js           # Bộ máy thi thử, đếm giờ, chấm điểm sát hạch B1
-│   └── practice.js       # Bộ máy ôn tập theo chủ đề, sổ tay câu sai, tìm kiếm
+│   ├── practice.js       # Bộ máy ôn tập theo chủ đề, sổ tay câu sai, tìm kiếm
+│   └── voice.js          # Trợ lý giọng nói tiếng Việt (Web Speech API & Audio feedback)
 ├── data/
 │   ├── questions.js      # Bộ 600 câu hỏi sát hạch mới nhất kèm đáp án & giải thích
 │   ├── questions.json    # File JSON dữ liệu gốc 600 câu

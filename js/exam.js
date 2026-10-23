@@ -194,6 +194,7 @@ const ExamEngine = {
     // Render question & matrix
     this.renderActiveQuestion();
     this.renderQuestionMatrix();
+    if (window.VoiceController) window.VoiceController.updateButtonState();
   },
 
   startTimer() {
