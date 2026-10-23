@@ -1117,18 +1117,37 @@ body {
   border-color: var(--primary);
 }
 
-.sign-svg-wrap {
-  width: 90px;
-  height: 90px;
+.sign-svg-wrap,
+.sign-real-img-wrap {
+  width: 100px;
+  height: 100px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 14px;
+  cursor: zoom-in;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  transition: var(--transition);
+}
+
+.sign-real-img-wrap:hover {
+  background: var(--primary-light);
+  transform: scale(1.05);
 }
 
 .sign-svg {
   width: 80px;
   height: 80px;
+}
+
+.sign-real-img {
+  max-width: 90px;
+  max-height: 90px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+  transition: transform 0.2s ease;
 }
 
 .sign-card h4 {

@@ -291,8 +291,8 @@ const App = {
 
     container.innerHTML = signs.map(sign => `
       <div class="sign-card">
-        <div class="sign-svg-wrap">
-          ${sign.svg}
+        <div class="sign-real-img-wrap" onclick="window.App.openLightbox('${sign.image}')" title="Nhấp vào để phóng to hình ảnh">
+          <img src="${sign.image}" alt="${sign.name}" class="sign-real-img" loading="lazy" />
         </div>
         <span class="sign-code">${sign.code}</span>
         <h4>${sign.name}</h4>
