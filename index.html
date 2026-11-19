@@ -37,6 +37,10 @@
           <i class="fa-solid fa-book-open"></i>
           <span>Ôn tập 600 câu</span>
         </button>
+        <button class="nav-btn" data-view-target="sim">
+          <i class="fa-solid fa-car-side"></i>
+          <span>Sa hình&nbsp;3D</span>
+        </button>
         <button class="nav-btn" data-view-target="tips">
           <i class="fa-solid fa-lightbulb"></i>
           <span>Mẹo ghi nhớ</span>
@@ -475,6 +479,71 @@
       </div>
     </section>
 
+    <!-- VIEW: MO PHONG SA HINH 3D -->
+    <section id="view-sim" class="view-section">
+      <div class="section-title-box">
+        <div>
+          <h3><i class="fa-solid fa-car-side" style="color: var(--primary);"></i> Mô phỏng lái xe sa hình 3D (11 bài thi)</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+            Lái thử qua 11 bài theo đúng thứ tự thi, xe tự nhắc khi tới mỗi bài. Ghi mốc riêng của sân Bắc Hà vào ô ghi chú, lần sau sẽ được nhắc lại.
+          </p>
+        </div>
+        <div class="sim-toolbar">
+          <button class="btn btn-success" id="sim-btn-drive"><i class="fa-solid fa-car"></i> Tự lái</button>
+          <button class="btn btn-outline" id="sim-btn-tour"><i class="fa-solid fa-route"></i> Xem lộ trình</button>
+          <button class="btn btn-outline" id="sim-btn-reset"><i class="fa-solid fa-rotate-left"></i> Làm lại</button>
+          <button class="btn btn-outline" id="sim-btn-cam"><i class="fa-solid fa-video"></i> Sau xe</button>
+          <label class="sim-voice"><input type="checkbox" id="sim-voice-toggle"> Đọc nhắc</label>
+        </div>
+      </div>
+
+      <div class="sim-layout">
+        <div class="sim-stage" id="sim-stage" tabindex="0">
+          <div class="sim-hud">
+            <div class="sim-speed"><span id="sim-speed">0</span><small>km/h</small></div>
+            <div class="sim-gear" id="sim-gear"><span data-g="P">P</span><span data-g="R">R</span><span data-g="D">D</span></div>
+            <div class="sim-signals">
+              <i id="sim-sig-left" class="fa-solid fa-arrow-left" title="Xi nhan trái (Q)"></i>
+              <i id="sim-sig-hazard" class="fa-solid fa-triangle-exclamation" title="Đèn khẩn cấp (H)"></i>
+              <i id="sim-sig-right" class="fa-solid fa-arrow-right" title="Xi nhan phải (E)"></i>
+              <i id="sim-sig-belt" class="fa-solid fa-user-shield" title="Dây an toàn (B)"></i>
+              <i id="sim-steer" class="fa-solid fa-dharmachakra" title="Vô lăng"></i>
+            </div>
+            <div class="sim-score" id="sim-score">100 điểm</div>
+          </div>
+          <div class="sim-cur" id="sim-cur-station"></div>
+          <div class="sim-warn" id="sim-warn"></div>
+          <div class="sim-toast" id="sim-toast"></div>
+          <div class="sim-hazard-banner" id="sim-hazard-banner"><i class="fa-solid fa-triangle-exclamation"></i> TÌNH HUỐNG NGUY HIỂM — dừng xe + bật đèn khẩn cấp (H) trong 3 giây!</div>
+          <canvas id="sim-minimap" width="190" height="180"></canvas>
+          <div class="sim-keys">
+            <b>↑/W</b> ga · <b>↓/S/Space</b> phanh · <b>←→/A D</b> lái · <b>Z</b> số D · <b>X</b> số R · <b>P</b> số P ·
+            <b>Q/E</b> xi nhan T/P · <b>H</b> khẩn cấp · <b>B</b> dây an toàn · <b>C</b> camera · <b>Enter</b> (xem lộ trình) bài tiếp
+          </div>
+          <div class="sim-overlay show" id="sim-overlay">
+            <div class="sim-ov-card">
+              <div class="sim-ov-body"></div>
+              <div class="sim-ov-actions">
+                <button class="btn btn-success" id="sim-ov-tour"><i class="fa-solid fa-route"></i> Xem lộ trình (xe tự chạy)</button>
+                <button class="btn btn-outline" id="sim-ov-drive"><i class="fa-solid fa-car"></i> Tự lái + chấm điểm</button>
+              </div>
+              <p class="sim-muted">Mức điểm trừ / ngưỡng tốc độ là theo quy định phổ biến (đánh dấu "đối chiếu" là chưa chắc chắn) — hỏi lại thầy hoặc trung tâm sát hạch trước ngày thi. Sa hình là sơ đồ mẫu chuẩn, không phải bản đồ thật của sân Bắc Hà.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sim-panel">
+          <div class="sim-station-list" id="sim-station-list"></div>
+          <div class="sim-station-detail" id="sim-station-detail"></div>
+          <div class="sim-hazard-card" id="sim-hazard-card"></div>
+          <div class="sim-log-box">
+            <b>Nhật ký chấm điểm</b>
+            <div id="sim-log"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
     <!-- VIEW 6: TIPS / CHEATSHEET -->
     <section id="view-tips" class="view-section">
       <div class="section-title-box">
@@ -591,6 +660,9 @@
   <script src="js/exam.js"></script>
   <script src="js/practice.js"></script>
   <script src="js/voice.js"></script>
+  <script src="js/vendor/three.min.js"></script>
+  <script src="data/sahinh.js"></script>
+  <script src="js/sim.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

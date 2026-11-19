@@ -29,7 +29,7 @@ const App = {
 
     // Check if initial hash is set
     const hash = window.location.hash.replace('#', '');
-    if (hash && ['home', 'exam', 'practice', 'signs', 'tips', 'stats'].includes(hash)) {
+    if (hash && ['home', 'exam', 'practice', 'sim', 'signs', 'tips', 'stats'].includes(hash)) {
       this.switchView(hash);
     } else {
       this.switchView('home');
@@ -110,6 +110,10 @@ const App = {
         btn.classList.remove('active');
       }
     });
+
+    // Mo phong sa hinh 3D: chi chay vong render khi dang mo tab
+    if (viewName === 'sim') window.SimEngine.show();
+    else if (window.SimEngine) window.SimEngine.hide();
 
     // View specific refresh
     if (viewName === 'home') {

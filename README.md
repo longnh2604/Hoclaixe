@@ -96,7 +96,14 @@ python server.py
      * *"Nộp bài"* / *"Chấm điểm"*: Bật bảng xác nhận nộp bài thi.
    * Có thanh widget nổi hiển thị sóng âm và từ ngữ vừa nói theo thời gian thực kèm âm thanh phản hồi nhẹ.
 
-8. **Giao diện hiện đại & Lưu trữ tự động:**
+8. **Mô phỏng lái xe Sa hình 3D (tab "Sa hình 3D"):**
+   * Sa hình mẫu đủ **11 bài thi** đúng thứ tự: xuất phát → người đi bộ → dốc → vệt bánh xe & vuông góc → ngã tư có đèn → chữ S → ghép dọc → đường sắt → tăng tốc → ghép ngang → kết thúc, cộng thêm tình huống nguy hiểm ngẫu nhiên.
+   * **Xem lộ trình:** xe tự chạy, dừng ở từng bài kèm lời nhắc (có đọc bằng giọng nói).
+   * **Tự lái + chấm điểm:** bàn phím `↑/W` ga, `↓/S/Space` phanh, `←→/A D` lái, `Z/X/P` số D/R/P, `Q/E` xi nhan, `H` đèn khẩn cấp, `B` dây an toàn, `C` đổi camera.
+   * Ô **"Ghi chú sân Bắc Hà của tôi"** cho từng bài (lưu trong trình duyệt), được nhắc lại mỗi khi xe tới bài đó.
+   * Mức điểm trừ / ngưỡng tốc độ nằm trong `data/sahinh.js` (mục `SAHINH_CONFIG`), những chỗ ghi "đối chiếu" cần hỏi lại trung tâm sát hạch.
+
+9. **Giao diện hiện đại & Lưu trữ tự động:**
    * Hỗ trợ chế độ **Sáng / Tối (Light / Dark Mode)** bảo vệ mắt khi học ban đêm.
    * Tự động lưu tiến độ vào trình duyệt (LocalStorage), không bị mất dữ liệu khi tắt máy.
 
@@ -116,13 +123,16 @@ d:\Hoclaixe\
 │   ├── app.js            # Điều hướng, lưu trữ tiến độ LocalStorage, quản lý chung
 │   ├── exam.js           # Bộ máy thi thử, đếm giờ, chấm điểm sát hạch B1
 │   ├── practice.js       # Bộ máy ôn tập theo chủ đề, sổ tay câu sai, tìm kiếm
-│   └── voice.js          # Trợ lý giọng nói tiếng Việt (Web Speech API & Audio feedback)
+│   ├── voice.js          # Trợ lý giọng nói tiếng Việt (Web Speech API & Audio feedback)
+│   ├── sim.js            # Mô phỏng lái xe sa hình 3D (11 bài thi, chấm điểm)
+│   └── vendor/three.min.js # Thư viện 3D three.js r128 (offline)
 ├── data/
 │   ├── questions.js      # Bộ 600 câu hỏi sát hạch mới nhất kèm đáp án & giải thích
 │   ├── questions.json    # File JSON dữ liệu gốc 600 câu
 │   ├── prebuilt_exams.js # 20 đề thi chuẩn bao phủ toàn bộ 600 câu hỏi
 │   ├── tips.js           # Cẩm nang mẹo thi lý thuyết B1
-│   └── signs.js          # Dữ liệu tra cứu biển báo đường bộ
+│   ├── signs.js          # Dữ liệu tra cứu biển báo đường bộ
+│   └── sahinh.js         # Dữ liệu 11 bài sa hình: yêu cầu, lỗi trừ điểm, mẹo, cấu hình chấm điểm
 └── images/               # 318 hình ảnh biển báo và sa hình chuẩn độ nét cao
 ```
 
