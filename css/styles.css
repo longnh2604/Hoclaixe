@@ -1733,3 +1733,626 @@ body {
   .sim-panel { max-height: none; min-height: 0; }
   #sim-minimap { width: 130px; height: 123px; }
 }
+
+/* ==========================================================================
+   SA HINH B1 (SO TU DONG) - GUIDE & VIDEO SAMPLE PLAYER
+   ========================================================================== */
+.sahinh-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.sahinh-stat-pill {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sahinh-stat-pill i {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.sahinh-stat-pill span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.sahinh-stat-pill strong {
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.sahinh-note-banner {
+  background: var(--primary-light);
+  border: 1px solid var(--primary);
+  border-left-width: 5px;
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-main);
+  margin-bottom: 24px;
+}
+
+.sahinh-note-banner i {
+  color: var(--primary);
+  font-size: 18px;
+  margin-top: 2px;
+}
+
+/* Video Player & Playlist */
+.sahinh-video-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 24px;
+}
+
+.sahinh-video-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sahinh-video-header h4 {
+  font-size: 1.1rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sahinh-video-layout {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.sahinh-iframe-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #0f172a;
+  box-shadow: var(--shadow-md);
+}
+
+.sahinh-iframe-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.sahinh-active-video-meta {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+}
+
+.sahinh-meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.sahinh-meta-badges span {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sahinh-playlist-col {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-main);
+  overflow: hidden;
+}
+
+.sahinh-playlist-title {
+  padding: 12px 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+}
+
+.sahinh-playlist-list {
+  max-height: 440px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.sahinh-playlist-item {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.sahinh-playlist-item:last-child {
+  border-bottom: none;
+}
+
+.sahinh-playlist-item:hover {
+  background: var(--bg-subtle);
+}
+
+.sahinh-playlist-item.active {
+  background: var(--primary-light);
+  border-left: 4px solid var(--primary);
+}
+
+.sahinh-thumb-wrap {
+  position: relative;
+  width: 112px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.sahinh-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sahinh-duration {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.sahinh-playlist-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sahinh-video-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.sahinh-playlist-info h5 {
+  font-size: 0.84rem;
+  line-height: 1.3;
+  margin: 4px 0;
+  color: var(--text-main);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sahinh-video-stats {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Interactive 11-Step Stepper */
+.sahinh-stepper-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sahinh-stepper-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sahinh-stepper-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 10px;
+}
+
+.sahinh-step-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: left;
+  transition: var(--transition);
+  color: var(--text-main);
+}
+
+.sahinh-step-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.sahinh-step-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.sahinh-step-btn .step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-weight: 800;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sahinh-step-btn.risk-critical .step-num {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.sahinh-step-btn.risk-high .step-num {
+  background: var(--warning-light);
+  color: var(--warning);
+}
+
+.sahinh-step-btn.active .step-num {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.sahinh-step-btn .step-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Emergency Hazard Alert */
+.sahinh-emergency-card {
+  background: var(--danger-light);
+  border: 1px solid var(--danger);
+  border-left-width: 5px;
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 24px;
+}
+
+.sahinh-emergency-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.sahinh-emergency-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sahinh-emergency-title i {
+  font-size: 24px;
+  color: var(--danger);
+  margin-top: 2px;
+}
+
+.sahinh-emergency-title h4 {
+  font-size: 1.05rem;
+  color: var(--danger);
+  margin-bottom: 4px;
+}
+
+.sahinh-emergency-title p {
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+.sahinh-emergency-steps {
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.sahinh-emergency-warn {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--danger);
+  background: var(--bg-card);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+}
+
+/* Detailed 11-Step Cards */
+.sahinh-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sahinh-step-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sahinh-step-card.risk-critical {
+  border-top: 4px solid var(--danger);
+}
+
+.sahinh-step-card.risk-high {
+  border-top: 4px solid var(--warning);
+}
+
+.sahinh-step-card.risk-normal {
+  border-top: 4px solid var(--primary);
+}
+
+.sahinh-step-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 16px;
+}
+
+.sahinh-step-title-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.sahinh-step-badge {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+
+.sahinh-step-title-group h4 {
+  font-size: 1.15rem;
+  color: var(--text-main);
+}
+
+.sahinh-step-summary {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.sahinh-step-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sahinh-time-chip,
+.sahinh-risk-chip {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: var(--radius-full);
+}
+
+.sahinh-time-chip {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.sahinh-risk-chip.risk-critical {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.sahinh-risk-chip.risk-high {
+  background: var(--warning-light);
+  color: var(--warning);
+}
+
+.sahinh-risk-chip.risk-normal {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.sahinh-step-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 20px;
+}
+
+.sahinh-step-col h5 {
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sahinh-ol {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.sahinh-tips-box {
+  margin-top: 14px;
+  background: var(--warning-light);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.sahinh-tips-box h6 {
+  font-size: 0.85rem;
+  color: var(--warning);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sahinh-tips-box ul {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+.sahinh-penalty-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sahinh-penalty-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.sahinh-penalty-list li.penalty-fail {
+  background: var(--danger-light);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.penalty-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+  background: var(--warning);
+}
+
+.penalty-fail .penalty-dot {
+  background: var(--danger);
+}
+
+.penalty-minus1 .penalty-dot {
+  background: var(--secondary);
+}
+
+.sahinh-clip-cta {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--primary);
+  background: var(--primary-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.sahinh-clip-cta small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.sahinh-clip-cta strong {
+  font-size: 0.86rem;
+  color: var(--text-main);
+}
+
+@media (max-width: 992px) {
+  .sahinh-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sahinh-video-layout,
+  .sahinh-step-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .sahinh-stats-row {
+    grid-template-columns: 1fr;
+  }
+}

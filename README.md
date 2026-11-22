@@ -103,9 +103,14 @@ python server.py
    * Ô **"Ghi chú sân Bắc Hà của tôi"** cho từng bài (lưu trong trình duyệt), được nhắc lại mỗi khi xe tới bài đó.
    * Mức điểm trừ / ngưỡng tốc độ nằm trong `data/sahinh.js` (mục `SAHINH_CONFIG`), những chỗ ghi "đối chiếu" cần hỏi lại trung tâm sát hạch.
 
-9. **Giao diện hiện đại & Lưu trữ tự động:**
-   * Hỗ trợ chế độ **Sáng / Tối (Light / Dark Mode)** bảo vệ mắt khi học ban đêm.
-   * Tự động lưu tiến độ vào trình duyệt (LocalStorage), không bị mất dữ liệu khi tắt máy.
+9. **Hướng dẫn Lái xe Sa hình B1 (Số tự động) & Video Sample:**
+   * Tổng hợp đầy đủ **11 bài thi sa hình liên hoàn** chuẩn Việt Nam hiện hành (18 phút, đạt từ 80/100 điểm) kèm xử lý **Tình huống khẩn cấp (-10 điểm)**.
+   * Chi tiết các bước thực hiện cho xe số tự động (số D, chân phải phanh - ga), mẹo căn điểm chuẩn và bảng lỗi trừ điểm / truất quyền thi từng bài.
+   * Tích hợp **Video Player & Playlist các clip hướng dẫn nhiều lượt xem nhất** trên YouTube cho toàn bài và từng đoạn khó (Ngang dốc, Vệt bánh xe, Ghép dọc, Ghép ngang).
+
+10. **Giao diện hiện đại & Lưu trữ tự động:**
+    * Hỗ trợ chế độ **Sáng / Tối (Light / Dark Mode)** bảo vệ mắt khi học ban đêm.
+    * Tự động lưu tiến độ vào trình duyệt (LocalStorage), không bị mất dữ liệu khi tắt máy.
 
 ---
 
@@ -118,7 +123,7 @@ d:\Hoclaixe\
 ├── chay_ung_dung.bat     # File bấm đúp khởi chạy trên Windows
 ├── README.md             # Tài liệu hướng dẫn sử dụng
 ├── css/
-│   └── styles.css        # Giao diện, hiệu ứng, Dark/Light mode, Voice Widget
+│   └── styles.css        # Giao diện, hiệu ứng, Dark/Light mode, Voice Widget, Sa hình 3D & Guide
 ├── js/
 │   ├── app.js            # Điều hướng, lưu trữ tiến độ LocalStorage, quản lý chung
 │   ├── exam.js           # Bộ máy thi thử, đếm giờ, chấm điểm sát hạch B1
@@ -132,7 +137,8 @@ d:\Hoclaixe\
 │   ├── prebuilt_exams.js # 20 đề thi chuẩn bao phủ toàn bộ 600 câu hỏi
 │   ├── tips.js           # Cẩm nang mẹo thi lý thuyết B1
 │   ├── signs.js          # Dữ liệu tra cứu biển báo đường bộ
-│   └── sahinh.js         # Dữ liệu 11 bài sa hình: yêu cầu, lỗi trừ điểm, mẹo, cấu hình chấm điểm
+│   ├── sahinh.js         # Dữ liệu 11 bài sa hình cho tab Mô phỏng 3D & cấu hình chấm điểm
+│   └── sahinh_guide.js   # Dữ liệu hướng dẫn chi tiết 11 bài B1 số tự động & Video Sample
 └── images/               # 318 hình ảnh biển báo và sa hình chuẩn độ nét cao
 ```
 

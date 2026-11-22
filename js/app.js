@@ -25,11 +25,12 @@ const App = {
     this.renderDashboard();
     this.renderSignsCatalog('all');
     this.renderTips();
+    this.renderSaHinh();
     this.renderStatsView();
 
     // Check if initial hash is set
     const hash = window.location.hash.replace('#', '');
-    if (hash && ['home', 'exam', 'practice', 'sim', 'signs', 'tips', 'stats'].includes(hash)) {
+    if (hash && ['home', 'exam', 'practice', 'sim', 'sahinh', 'signs', 'tips', 'stats'].includes(hash)) {
       this.switchView(hash);
     } else {
       this.switchView('home');
@@ -122,8 +123,20 @@ const App = {
       window.ExamEngine.renderExamList();
     } else if (viewName === 'practice') {
       window.PracticeEngine.setFilter(window.PracticeEngine.currentFilter || 'all');
+    } else if (viewName === 'sahinh') {
+      const firstId = window.SA_HINH_DATA?.videos?.[0]?.id;
+      const vid = this.activeSaHinhVideoId || firstId;
+      if (vid) this.selectSaHinhVideo(vid, false);
     } else if (viewName === 'stats') {
       this.renderStatsView();
+    }
+
+    // Stop YouTube playback when leaving Sa hinh view
+    if (viewName !== 'sahinh') {
+      const iframe = document.getElementById('sahinh-video-iframe');
+      if (iframe && iframe.src) {
+        iframe.src = '';
+      }
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -345,6 +358,271 @@ const App = {
         </div>
       </div>
     `).join('');
+  },
+
+  // --------------------------------------------------------------------------
+  // SA HINH B1 (SO TU DONG) VIEW
+  // --------------------------------------------------------------------------
+  activeSaHinhVideoId: null,
+  activeSaHinhStepFilter: 'all',
+
+  renderSaHinh() {
+    const data = window.SA_HINH_DATA;
+    if (!data) return;
+
+    // 1. Overview & Quy dinh hien hanh
+    const overviewEl = document.getElementById('sahinh-overview-container');
+    if (overviewEl) {
+      overviewEl.innerHTML = `
+        <div class="sahinh-stats-row">
+          <div class="sahinh-stat-pill">
+            <i class="fa-solid fa-flag-checkered"></i>
+            <div>
+              <span>Số bài thi</span>
+              <strong>${data.overview.totalSteps} bài liên hoàn</strong>
+            </div>
+          </div>
+          <div class="sahinh-stat-pill">
+            <i class="fa-regular fa-clock"></i>
+            <div>
+              <span>Thời gian tối đa</span>
+              <strong>${data.overview.timeLimit}</strong>
+            </div>
+          </div>
+          <div class="sahinh-stat-pill">
+            <i class="fa-solid fa-award"></i>
+            <div>
+              <span>Điểm đạt tối thiểu</span>
+              <strong>${data.overview.passingScore}</strong>
+            </div>
+          </div>
+          <div class="sahinh-stat-pill">
+            <i class="fa-solid fa-gauge-high"></i>
+            <div>
+              <span>Tốc độ tối đa</span>
+              <strong>${data.overview.maxSpeed}</strong>
+            </div>
+          </div>
+        </div>
+        <div class="sahinh-note-banner">
+          <i class="fa-solid fa-circle-info"></i>
+          <div>${data.overview.note2025}</div>
+        </div>
+      `;
+    }
+
+    // 2. Video Playlist
+    const playlistEl = document.getElementById('sahinh-video-playlist');
+    if (playlistEl) {
+      if (!this.activeSaHinhVideoId && data.videos.length > 0) {
+        this.activeSaHinhVideoId = data.videos[0].id;
+      }
+      playlistEl.innerHTML = data.videos.map(v => `
+        <div class="sahinh-playlist-item ${v.id === this.activeSaHinhVideoId ? 'active' : ''}"
+             data-video-id="${v.id}"
+             onclick="App.selectSaHinhVideo('${v.id}', false)">
+          <div class="sahinh-thumb-wrap">
+            <img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="${v.title}" loading="lazy" />
+            <span class="sahinh-duration">${v.duration}</span>
+          </div>
+          <div class="sahinh-playlist-info">
+            <span class="sahinh-video-tag">${v.tag}</span>
+            <h5>${v.title}</h5>
+            <div class="sahinh-video-stats">
+              <span><i class="fa-solid fa-eye"></i> ${v.views}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 3. Interactive 11-Step Stepper
+    const stepperEl = document.getElementById('sahinh-stepper-grid');
+    if (stepperEl) {
+      stepperEl.innerHTML = data.steps.map(s => `
+        <button class="sahinh-step-btn risk-${s.riskLevel} ${this.activeSaHinhStepFilter === s.step ? 'active' : ''}"
+                data-step-btn="${s.step}"
+                onclick="App.filterSaHinhStep(${s.step})">
+          <span class="step-num">${s.step}</span>
+          <span class="step-name">${s.title}</span>
+        </button>
+      `).join('');
+    }
+
+    // 4. Emergency Alert Box
+    const emergencyEl = document.getElementById('sahinh-emergency-container');
+    if (emergencyEl && data.emergency) {
+      const em = data.emergency;
+      emergencyEl.innerHTML = `
+        <div class="sahinh-emergency-card">
+          <div class="sahinh-emergency-header">
+            <div class="sahinh-emergency-title">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <div>
+                <h4>${em.title}</h4>
+                <p>${em.description}</p>
+              </div>
+            </div>
+            <span class="badge danger" style="font-size: 0.85rem; padding: 6px 12px;">${em.penalty}</span>
+          </div>
+          <ul class="sahinh-emergency-steps">
+            ${em.steps.map(st => `<li>${st}</li>`).join('')}
+          </ul>
+          <div class="sahinh-emergency-warn">
+            <i class="fa-solid fa-circle-exclamation"></i> ${em.warning}
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. Render 11 Step Cards
+    this.renderSaHinhSteps();
+  },
+
+  renderSaHinhSteps() {
+    const container = document.getElementById('sahinh-steps-container');
+    const data = window.SA_HINH_DATA;
+    if (!container || !data) return;
+
+    const filter = this.activeSaHinhStepFilter;
+    const stepsToShow = filter === 'all'
+      ? data.steps
+      : data.steps.filter(s => s.step === filter);
+
+    const showAllBtn = document.getElementById('sahinh-show-all-btn');
+    if (showAllBtn) {
+      showAllBtn.classList.toggle('btn-primary', filter === 'all');
+      showAllBtn.classList.toggle('btn-outline', filter !== 'all');
+    }
+
+    container.innerHTML = stepsToShow.map(s => {
+      const clip = data.videos.find(v => v.id === s.videoId);
+      const clipLabel = clip ? `${clip.tag} (${clip.views})` : 'Xem clip hướng dẫn';
+      return `
+        <article class="sahinh-step-card risk-${s.riskLevel}" id="sahinh-step-${s.step}">
+          <div class="sahinh-step-card-header">
+            <div class="sahinh-step-title-group">
+              <div class="sahinh-step-badge">Bài ${s.step}</div>
+              <div>
+                <h4>${s.title}</h4>
+                <p class="sahinh-step-summary">${s.summary}</p>
+              </div>
+            </div>
+            <div class="sahinh-step-meta">
+              <span class="sahinh-time-chip"><i class="fa-regular fa-clock"></i> ${s.timeLimit}</span>
+              <span class="sahinh-risk-chip risk-${s.riskLevel}">${s.riskLabel}</span>
+            </div>
+          </div>
+
+          <div class="sahinh-step-grid">
+            <div class="sahinh-step-col">
+              <h5><i class="fa-solid fa-shoe-prints" style="color: var(--primary);"></i> Các bước thực hiện (Xe số tự động B1)</h5>
+              <ol class="sahinh-ol">
+                ${s.steps.map(item => `<li>${item}</li>`).join('')}
+              </ol>
+
+              <div class="sahinh-tips-box">
+                <h6><i class="fa-solid fa-lightbulb"></i> Mẹo căn chuẩn & Kinh nghiệm thực tế</h6>
+                <ul>
+                  ${s.tips.map(t => `<li>${t}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <div class="sahinh-step-col">
+              <h5><i class="fa-solid fa-triangle-exclamation" style="color: var(--danger);"></i> Lỗi trừ điểm & Truất quyền thi</h5>
+              <ul class="sahinh-penalty-list">
+                ${s.penalties.map(p => `
+                  <li class="penalty-${p.type}">
+                    <span class="penalty-dot"></span>
+                    <span>${p.text}</span>
+                  </li>
+                `).join('')}
+              </ul>
+
+              <div class="sahinh-clip-cta">
+                <div>
+                  <small>Video minh họa đoạn này:</small>
+                  <strong>${clipLabel}</strong>
+                </div>
+                <button class="btn btn-primary" onclick="App.selectSaHinhVideo('${s.videoId}', true)">
+                  <i class="fa-solid fa-play"></i> Xem Clip
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  },
+
+  selectSaHinhVideo(videoId, scrollToPlayer = false) {
+    const data = window.SA_HINH_DATA;
+    if (!data) return;
+    const video = data.videos.find(v => v.id === videoId) || data.videos[0];
+    if (!video) return;
+
+    this.activeSaHinhVideoId = video.id;
+
+    const iframe = document.getElementById('sahinh-video-iframe');
+    if (iframe) {
+      const targetSrc = `https://www.youtube.com/embed/${video.id}?rel=0`;
+      if (iframe.src !== targetSrc) {
+        iframe.src = targetSrc;
+      }
+    }
+
+    const extLink = document.getElementById('sahinh-yt-external-link');
+    if (extLink) {
+      extLink.href = `https://www.youtube.com/watch?v=${video.id}`;
+    }
+
+    const metaEl = document.getElementById('sahinh-active-video-meta');
+    if (metaEl) {
+      metaEl.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;">
+          <div>
+            <span class="sahinh-video-tag">${video.tag}</span>
+            <h4 style="margin-top: 6px; font-size: 1.05rem;">${video.title}</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">${video.description}</p>
+          </div>
+          <div class="sahinh-meta-badges">
+            <span><i class="fa-solid fa-user-tie"></i> ${video.channel}</span>
+            <span><i class="fa-solid fa-eye"></i> ${video.views}</span>
+            <span><i class="fa-regular fa-clock"></i> ${video.duration}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('.sahinh-playlist-item').forEach(el => {
+      el.classList.toggle('active', el.getAttribute('data-video-id') === video.id);
+    });
+
+    if (scrollToPlayer) {
+      const stage = document.getElementById('sahinh-video-stage');
+      if (stage) {
+        stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  },
+
+  filterSaHinhStep(stepFilter) {
+    this.activeSaHinhStepFilter = stepFilter;
+
+    document.querySelectorAll('.sahinh-step-btn').forEach(btn => {
+      const val = parseInt(btn.getAttribute('data-step-btn'), 10);
+      btn.classList.toggle('active', val === stepFilter);
+    });
+
+    this.renderSaHinhSteps();
+
+    if (stepFilter !== 'all') {
+      const card = document.getElementById(`sahinh-step-${stepFilter}`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
   },
 
   // --------------------------------------------------------------------------

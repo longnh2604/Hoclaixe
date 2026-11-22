@@ -45,6 +45,10 @@
           <i class="fa-solid fa-lightbulb"></i>
           <span>Mẹo ghi nhớ</span>
         </button>
+        <button class="nav-btn" data-view-target="sahinh">
+          <i class="fa-solid fa-route"></i>
+          <span>Sa hình B1</span>
+        </button>
         <button class="nav-btn" data-view-target="signs">
           <i class="fa-solid fa-signs-post"></i>
           <span>Biển báo</span>
@@ -83,6 +87,9 @@
             </button>
             <button class="btn btn-secondary" onclick="App.switchView('tips')">
               <i class="fa-solid fa-wand-magic-sparkles"></i> Xem mẹo thi nhanh
+            </button>
+            <button class="btn btn-secondary" onclick="App.switchView('sahinh')">
+              <i class="fa-solid fa-route"></i> Sa hình B1 (Số tự động)
             </button>
           </div>
         </div>
@@ -560,6 +567,86 @@
       </div>
     </section>
 
+    <!-- VIEW 6B: SA HINH B1 (SO TU DONG) -->
+    <section id="view-sahinh" class="view-section">
+      <div class="section-title-box">
+        <div>
+          <h3><i class="fa-solid fa-route" style="color: var(--primary);"></i> Hướng dẫn Lái xe Sa hình B1 (Số tự động)</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+            Quy trình <strong>11 bài thi liên hoàn</strong> chuẩn Việt Nam hiện hành &amp; bộ <strong>Video Sample nhiều lượt xem nhất</strong> theo từng đoạn.
+          </p>
+        </div>
+      </div>
+
+      <!-- Quy định & Lưu ý hiện hành -->
+      <div id="sahinh-overview-container">
+        <!-- Rendered by js/app.js -->
+      </div>
+
+      <!-- Video Sample Showcase (YouTube nhiều view nhất) -->
+      <div class="sahinh-video-section" id="sahinh-video-stage">
+        <div class="sahinh-video-header">
+          <div>
+            <h4><i class="fa-brands fa-youtube" style="color: #ef4444;"></i> Video Hướng dẫn Sa hình B1 Nhiều Lượt Xem Nhất (Sample Clips)</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">Chọn video tổng quan hoặc từng bài khó (Ngang dốc, Vệt bánh xe, Ghép dọc, Ghép ngang) ở danh sách bên cạnh.</p>
+          </div>
+          <a id="sahinh-yt-external-link" href="https://www.youtube.com/watch?v=e8YsNDHnpDk" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="font-size: 0.82rem; padding: 7px 12px;">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở trên YouTube
+          </a>
+        </div>
+
+        <div class="sahinh-video-layout">
+          <div class="sahinh-player-col">
+            <div class="sahinh-iframe-wrap">
+              <iframe id="sahinh-video-iframe"
+                src=""
+                title="Video hướng dẫn sa hình B1 số tự động"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="sahinh-active-video-meta" id="sahinh-active-video-meta">
+              <!-- Rendered by js/app.js -->
+            </div>
+          </div>
+
+          <div class="sahinh-playlist-col">
+            <div class="sahinh-playlist-title">
+              <span><i class="fa-solid fa-fire" style="color: #f59e0b;"></i> Danh sách Clip Sample (Top Views)</span>
+            </div>
+            <div class="sahinh-playlist-list" id="sahinh-video-playlist">
+              <!-- Rendered by js/app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lộ trình 11 bài thi tương tác -->
+      <div class="sahinh-stepper-card">
+        <div class="sahinh-stepper-header">
+          <h4><i class="fa-solid fa-list-ol" style="color: var(--primary);"></i> Lộ trình 11 bài thi liên hoàn (Nhấp vào bài để xem chi tiết)</h4>
+          <button class="btn btn-outline" id="sahinh-show-all-btn" onclick="App.filterSaHinhStep('all')" style="font-size: 0.8rem; padding: 6px 12px;">
+            Xem tất cả 11 bài
+          </button>
+        </div>
+        <div class="sahinh-stepper-grid" id="sahinh-stepper-grid">
+          <!-- Rendered by js/app.js -->
+        </div>
+      </div>
+
+      <!-- Tình huống khẩn cấp (-10đ) -->
+      <div id="sahinh-emergency-container">
+        <!-- Rendered by js/app.js -->
+      </div>
+
+      <!-- Chi tiết 11 bài thi -->
+      <div class="sahinh-steps-list" id="sahinh-steps-container">
+        <!-- Rendered by js/app.js -->
+      </div>
+    </section>
+
     <!-- VIEW 7: TRAFFIC SIGNS CATALOG -->
     <section id="view-signs" class="view-section">
       <div class="section-title-box">
@@ -657,6 +744,7 @@
   <script src="data/prebuilt_exams.js"></script>
   <script src="data/tips.js"></script>
   <script src="data/signs.js"></script>
+  <script src="data/sahinh_guide.js"></script>
   <script src="js/exam.js"></script>
   <script src="js/practice.js"></script>
   <script src="js/voice.js"></script>
