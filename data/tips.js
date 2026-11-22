@@ -70,17 +70,28 @@ window.GPLX_TIPS = [
     title: "Mẹo Tốc độ và Khoảng cách an toàn",
     content: `
       <ul>
-        <li><strong>Tốc độ tối đa TRONG khu vực đông dân cư:</strong>
+        <li><strong>Tốc độ tối đa TRONG khu vực đông dân cư ("Đôi 60 – Hai 50"):</strong>
           <ul>
-            <li>Đường đôi (có dải phân cách giữa) hoặc đường 1 chiều có từ 2 làn xe cơ giới: <strong>60 km/h</strong>.</li>
-            <li>Đường hai chiều (không dải phân cách) hoặc đường 1 chiều có 1 làn xe cơ giới: <strong>50 km/h</strong>.</li>
+            <li>Đường đôi (hoặc 1 chiều có từ 2 làn xe cơ giới): <strong>60 km/h</strong>.</li>
+            <li>Đường hai chiều (hoặc 1 chiều có 1 làn xe cơ giới): <strong>50 km/h</strong>.</li>
+            <li><em>Lưu ý câu hỏi loại xe (C.147–148):</em> <strong>LOẠI ngay</strong> "Xe gắn máy, xe máy chuyên dùng" (chỉ max 40 km/h); chọn <strong>Ô tô tải, chở người trên 28 chỗ</strong>.</li>
           </ul>
         </li>
-        <li><strong>Tốc độ tối đa NGOÀI khu vực đông dân cư:</strong>
-          <p>Mẹo nhớ nhanh: Nhìn vào chữ cuối cùng của các đáp án:</p>
+        <li><strong>Tốc độ tối đa NGOÀI khu vực đông dân cư (Quy luật bậc thang giảm 10 km/h):</strong>
+          <p>Nhớ mốc đỉnh: <strong>Đường đôi = 90</strong> (90 → 80 → 70 → 60) | <strong>Đường 2 chiều = 80</strong> (80 → 70 → 60 → 50), ứng với <strong>4 bậc xe</strong> từ nhẹ đến nặng:</p>
           <ul>
-            <li>Nếu có chữ <strong>"xi téc"</strong> ở cuối đáp án -> <span class="badge success">CHỌN NGAY</span>.</li>
-            <li>Nếu không có "xi téc", chọn đáp án có chữ <strong>"bê tông"</strong> hoặc <strong>"ô tô con"</strong> ở đầu đáp án.</li>
+            <li><span class="badge primary">Bậc 1 (90 / 80)</span>: Chở người <strong>≤ 28 chỗ</strong> (trừ buýt) &amp; Tải <strong>≤ 3,5 tấn</strong>.</li>
+            <li><span class="badge info">Bậc 2 (80 / 70)</span>: Chở người <strong>&gt; 28 chỗ</strong> (trừ buýt) &amp; Tải <strong>&gt; 3,5 tấn</strong> (trừ xi téc).</li>
+            <li><span class="badge warning">Bậc 3 (70 / 60)</span>: <strong>Xe buýt</strong>, <strong>đầu kéo sơ mi rơ moóc</strong>, <strong>xe mô tô</strong>, chuyên dùng.</li>
+            <li><span class="badge danger">Bậc 4 (60 / 50)</span>: <strong>Kéo rơ moóc</strong>, kéo xe khác, <strong>trộn bê tông</strong>, <strong>xi téc</strong>.</li>
+          </ul>
+          <div class="tip-callout">
+            <strong>Công thức 2 giây:</strong> Lấy <em>Mốc đỉnh đường</em> (90 hoặc 80) trừ đi <em>Tốc độ đề hỏi</em> — mỗi nấc 10 km/h lùi xuống 1 bậc xe (0 nấc → Bậc 1, 1 nấc → Bậc 2, 2 nấc → Bậc 3, 3 nấc → Bậc 4).
+          </div>
+        </li>
+        <li><strong>Nhóm xe tốc độ đặc biệt (Câu 157):</strong>
+          <ul>
+            <li>Xe chở người 4 bánh có gắn động cơ: <strong>30 km/h</strong> | Xe gắn máy, máy chuyên dùng: <strong>40 km/h</strong> | Xe <strong>chở hàng</strong> 4 bánh có gắn động cơ: <strong>50 km/h</strong>.</li>
           </ul>
         </li>
         <li><strong>Khoảng cách an toàn tối thiểu trên đường khô ráo:</strong>
