@@ -1,5 +1,4 @@
 import http.server
-import socketserver
 import webbrowser
 import os
 import sys
@@ -8,6 +7,10 @@ import sys
 sys.stdout.reconfigure(encoding='utf-8')
 
 PORT = 5500
+
+class ThreadedHTTPServer(http.server.ThreadingHTTPServer):
+    allow_reuse_address = True
+    daemon_threads = True
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
@@ -23,7 +26,7 @@ def run_server():
     httpd = None
     for attempt in range(10):
         try:
-            httpd = socketserver.TCPServer(("", current_port), Handler)
+            httpd = ThreadedHTTPServer(("", current_port), Handler)
             break
         except OSError:
             current_port += 1

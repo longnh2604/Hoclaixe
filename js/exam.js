@@ -6,13 +6,47 @@ const ExamEngine = {
   activeExam: null,
   timerInterval: null,
   examResults: null,
+  instantFeedback: false,
+  STORAGE_INSTANT_KEY: 'gplx_b1_exam_instant_feedback',
 
   init() {
+    this.instantFeedback = localStorage.getItem(this.STORAGE_INSTANT_KEY) === 'true';
     this.renderExamList();
     this.bindEvents();
+    this.syncInstantToggleUI();
+  },
+
+  setInstantFeedback(enabled) {
+    this.instantFeedback = !!enabled;
+    localStorage.setItem(this.STORAGE_INSTANT_KEY, this.instantFeedback ? 'true' : 'false');
+    this.syncInstantToggleUI();
+    if (this.activeExam && window.App.currentView === 'exam-active') {
+      this.renderActiveQuestion();
+    }
+  },
+
+  syncInstantToggleUI() {
+    const listToggle = document.getElementById('exam-list-instant-toggle');
+    const activeToggle = document.getElementById('exam-active-instant-toggle');
+    if (listToggle) listToggle.checked = this.instantFeedback;
+    if (activeToggle) activeToggle.checked = this.instantFeedback;
   },
 
   bindEvents() {
+    const listToggle = document.getElementById('exam-list-instant-toggle');
+    if (listToggle) {
+      listToggle.addEventListener('change', (e) => {
+        this.setInstantFeedback(e.target.checked);
+      });
+    }
+
+    const activeToggle = document.getElementById('exam-active-instant-toggle');
+    if (activeToggle) {
+      activeToggle.addEventListener('change', (e) => {
+        this.setInstantFeedback(e.target.checked);
+      });
+    }
+
     // Keyboard navigation during exam
     window.addEventListener('keydown', (e) => {
       if (!this.activeExam || window.App.currentView !== 'exam-active') return;
@@ -192,6 +226,7 @@ const ExamEngine = {
     this.startTimer();
     
     // Render question & matrix
+    this.syncInstantToggleUI();
     this.renderActiveQuestion();
     this.renderQuestionMatrix();
     if (window.VoiceController) window.VoiceController.updateButtonState();
@@ -278,17 +313,50 @@ const ExamEngine = {
     // Options
     const optContainer = document.getElementById('exam-options-list');
     const userAns = exam.answers[exam.currentIdx];
+    const showFeedback = this.instantFeedback && userAns !== undefined;
 
     optContainer.innerHTML = q.options.map((optText, i) => {
       const optNum = i + 1;
-      const isSelected = userAns === optNum;
+      let optClass = '';
+
+      if (showFeedback) {
+        if (optNum === q.correct_option) {
+          optClass = 'correct';
+        } else if (optNum === userAns) {
+          optClass = 'incorrect';
+        }
+      } else if (userAns === optNum) {
+        optClass = 'selected';
+      }
+
       return `
-        <div class="option-item ${isSelected ? 'selected' : ''}" onclick="ExamEngine.selectOption(${optNum})">
+        <div class="option-item ${optClass}" onclick="ExamEngine.selectOption(${optNum})">
           <div class="option-key">${optNum}</div>
           <div class="option-text">${optText}</div>
         </div>
       `;
     }).join('');
+
+    // Instant Explanation Box
+    const expBox = document.getElementById('exam-explanation-box');
+    if (expBox) {
+      if (showFeedback) {
+        const isCorrect = userAns === q.correct_option;
+        expBox.className = `explanation-box ${isCorrect ? 'correct' : 'incorrect'}`;
+        expBox.style.display = 'block';
+        expBox.innerHTML = `
+          <h4>
+            ${isCorrect
+              ? '<i class="fa-solid fa-circle-check" style="color: var(--success);"></i> CHÍNH XÁC!'
+              : '<i class="fa-solid fa-circle-xmark" style="color: var(--danger);"></i> CHƯA CHÍNH XÁC!'}
+            (Đáp án đúng: Ý ${q.correct_option})
+          </h4>
+          <p>${q.explanation}</p>
+        `;
+      } else {
+        expBox.style.display = 'none';
+      }
+    }
 
     // Previous / Next Buttons
     const prevBtn = document.getElementById('exam-prev-btn');
@@ -312,7 +380,13 @@ const ExamEngine = {
 
       let classes = ['q-grid-btn'];
       if (isActive) classes.push('active');
-      if (isAnswered) classes.push('answered');
+      if (isAnswered) {
+        if (this.instantFeedback) {
+          classes.push(exam.answers[idx] === q.correct_option ? 'correct' : 'wrong');
+        } else {
+          classes.push('answered');
+        }
+      }
       if (isFlagged) classes.push('flagged');
       if (isCrit) classes.push('is-crit');
 

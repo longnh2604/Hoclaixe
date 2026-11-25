@@ -232,9 +232,15 @@
             Mỗi đề gồm <strong>30 câu hỏi</strong>, thời gian làm bài <strong>20 phút</strong>. Đạt khi đúng từ <strong>27/30 câu</strong> trở lên và <strong>KHÔNG ĐƯỢC SAI CÂU ĐIỂM LIỆT</strong>.
           </p>
         </div>
-        <button class="btn btn-primary" onclick="ExamEngine.startRandomExam()">
-          <i class="fa-solid fa-shuffle"></i> Tạo Đề Ngẫu Nhiên
-        </button>
+        <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+          <label class="toggle-switch-label" title="Hiển thị đúng/sai và giải thích ngay sau mỗi lần chọn đáp án">
+            <input type="checkbox" id="exam-list-instant-toggle" style="width: 16px; height: 16px; cursor: pointer;">
+            <span>Hiện đáp án ngay khi chọn</span>
+          </label>
+          <button class="btn btn-primary" onclick="ExamEngine.startRandomExam()">
+            <i class="fa-solid fa-shuffle"></i> Tạo Đề Ngẫu Nhiên
+          </button>
+        </div>
       </div>
 
       <div class="exam-list-container" id="exam-list-grid">
@@ -259,7 +265,11 @@
               </div>
             </div>
 
-            <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+              <label class="toggle-switch-label" title="Hiển thị đúng/sai và giải thích ngay sau mỗi lần chọn đáp án">
+                <input type="checkbox" id="exam-active-instant-toggle" style="width: 16px; height: 16px; cursor: pointer;">
+                <span>Hiện đáp án ngay</span>
+              </label>
               <button class="btn btn-outline" id="exam-voice-toggle-btn" onclick="VoiceController.toggle()" title="Bật/Tắt Trợ lý Giọng nói">
                 <i class="fa-solid fa-microphone-slash"></i> <span>Giọng nói: TẮT</span>
               </button>
@@ -285,6 +295,9 @@
 
             <!-- Options 1, 2, 3, 4 -->
             <div class="options-list" id="exam-options-list"></div>
+
+            <!-- Instant Explanation Box -->
+            <div class="explanation-box" id="exam-explanation-box" style="display: none;"></div>
           </div>
 
           <!-- Bottom Navigation -->
