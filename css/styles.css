@@ -704,6 +704,25 @@ body {
   line-height: 1.6;
 }
 
+.question-tip-callout {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--warning-light);
+  border-left: 3px solid var(--warning);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.question-tip-callout strong i {
+  color: var(--warning);
+  margin-right: 4px;
+}
+
 /* Navigation inside Question Panel */
 .exam-nav-bar {
   display: flex;

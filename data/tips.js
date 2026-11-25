@@ -207,3 +207,160 @@ window.GPLX_TIPS = [
     `
   }
 ];
+
+// ==========================================================================
+// MẸO GHI NHỚ TỪNG CÂU HỎI (HIỂN THỊ KHI CHỌN ĐÁP ÁN / XEM KẾT QUẢ)
+// ==========================================================================
+(function () {
+  const QUESTION_TIP_GROUPS = [
+    {
+      ids: [145, 146],
+      tip: 'Trong khu dân cư nhớ quy tắc <strong>"Đôi 60 – Hai 50"</strong>: Đường đôi (≥ 2 làn) = <strong>60 km/h</strong>; Đường hai chiều (1 làn) = <strong>50 km/h</strong>.'
+    },
+    {
+      ids: [147, 148],
+      tip: 'Trong KDC hỏi loại xe chạy 50–60 km/h: <strong>LOẠI ngay</strong> "Xe gắn máy, xe máy chuyên dùng" (chỉ tối đa 40 km/h); chọn <strong>Ô tô tải, chở người trên 28 chỗ</strong>.'
+    },
+    {
+      ids: [149, 150, 151, 152],
+      tip: 'Ngoài KDC <strong>đường đôi</strong>: mốc đỉnh <strong>90</strong> (90 → 80 → 70 → 60). Công thức 2 giây: <strong>(90 − tốc độ đề) ÷ 10 + 1</strong> = Bậc xe (1: ≤28 chỗ, ≤3,5t | 2: >28 chỗ, >3,5t | 3: Buýt, mô tô, sơ mi rơ moóc | 4: Kéo rơ moóc, trộn bê tông, xi téc).'
+    },
+    {
+      ids: [153, 154, 155, 156],
+      tip: 'Ngoài KDC <strong>đường 2 chiều</strong>: mốc đỉnh <strong>80</strong> (80 → 70 → 60 → 50). Công thức 2 giây: <strong>(80 − tốc độ đề) ÷ 10 + 1</strong> = Bậc xe (1: ≤28 chỗ, ≤3,5t | 2: >28 chỗ, >3,5t | 3: Buýt, mô tô, sơ mi rơ moóc | 4: Kéo rơ moóc, trộn bê tông, xi téc).'
+    },
+    {
+      ids: [144, 157],
+      tip: 'Bộ 3 mốc xe đặc biệt: Chở người 4 bánh = <strong>30 km/h</strong> | Xe gắn máy, máy chuyên dùng = <strong>40 km/h</strong> | Chở hàng 4 bánh = <strong>50 km/h</strong>.'
+    },
+    {
+      ids: [158, 159, 160, 161],
+      tip: 'Dãy cự ly vàng trên đường khô: <strong>35 – 55 – 70 – 100 m</strong> (ứng với ≤60 | 60–80 | 80–100 | 100–120 km/h). Mẹo nhẩm: lấy tốc độ lớn nhất trừ 20–30.'
+    },
+    {
+      ids: [162],
+      tip: 'Dưới 60 km/h không dùng mốc cố định (35/55/70/100): phải <strong>chủ động giữ khoảng cách an toàn</strong> theo mật độ xe và thực tế đường.'
+    },
+    {
+      ids: [118, 119, 120, 122, 123],
+      tip: 'Quy luật độ tuổi <strong>cộng 3</strong>: <strong>16</strong> (xe gắn máy) → <strong>18</strong> (A1, A, B, C1) → <strong>21</strong> (C) → <strong>24</strong> (D1, D2: >16–29 chỗ) → <strong>27</strong> (D: >29 chỗ).'
+    },
+    {
+      ids: [121],
+      tip: 'Tuổi tối đa lái xe chở người trên 29 chỗ: nhớ cặp <strong>Nam 57 – Nữ 55</strong>.'
+    },
+    {
+      ids: [171],
+      tip: 'Thời gian lái xe kinh doanh vận tải: không quá <strong>4 giờ liên tục</strong> (và không quá 10 giờ/ngày).'
+    },
+    {
+      ids: [277, 278],
+      tip: 'Mẹo niên hạn sử dụng: <strong>"Tải 25 – Khách 20"</strong> (Ô tô tải: <strong>25 năm</strong>; Chở người > 8 chỗ: <strong>20 năm</strong>; Xe con: không niên hạn).'
+    },
+    {
+      ids: [24, 25, 26],
+      tip: 'Đã có <strong>nồng độ cồn</strong> trong máu hoặc hơi thở khi lái xe: luôn chọn <strong>Bị nghiêm cấm</strong> (cấm tuyệt đối mức 0).'
+    },
+    {
+      ids: [36, 37],
+      tip: 'Hiệu lệnh CSGT: <strong>Giơ thẳng 1 tay lên</strong> → Tất cả dừng lại; <strong>Giang 1 hoặc 2 tay</strong> → Trước/Sau dừng, Phải/Trái được đi.'
+    },
+    {
+      ids: [38],
+      tip: 'Thứ tự ưu tiên hiệu lệnh: <strong>CSGT → Đèn tín hiệu → Biển báo → Vạch kẻ đường</strong> (CSGT luôn cao nhất).'
+    },
+    {
+      ids: [92, 93],
+      tip: 'Nhớ câu <strong>"Có vòng xuyến nhường TRÁI – Không vòng xuyến nhường PHẢI"</strong> (ngược lại với tay thuận).'
+    },
+    {
+      ids: [97],
+      tip: 'Ngoại lệ: Xe CSGT <strong>không phát tín hiệu ưu tiên</strong> thì được vượt khi bảo đảm an toàn (đừng chọn "Không được vượt").'
+    },
+    {
+      ids: [237, 252],
+      tip: 'Xe số tự động xuống dốc dài hoặc vào đường trơn lầy: luôn <strong>về số thấp</strong> để phanh bằng động cơ (cấm về N/Mo hay tắt máy).'
+    },
+    {
+      ids: [239],
+      tip: 'Lái xe số tự động: <strong>Không dùng chân trái</strong>; chỉ dùng <strong>duy nhất chân phải</strong> điều khiển phanh và ga.'
+    },
+    { ids: [282], tip: '<strong>Hộp số</strong>: truyền và <strong>thay đổi mô men</strong>, giúp xe chạy lùi và cắt truyền động lâu dài.' },
+    { ids: [284], tip: '<strong>Hệ thống phanh</strong>: giảm tốc độ, dừng xe và giữ xe đứng yên trên dốc.' },
+    { ids: [291], tip: '<strong>Ắc quy</strong>: <strong>tích trữ</strong> điện năng (cung cấp điện khi máy phát chưa chạy).' },
+    { ids: [292], tip: '<strong>Máy phát điện</strong>: <strong>phát điện</strong> và nạp lại cho ắc quy khi động cơ đang chạy.' },
+    { ids: [293], tip: '<strong>Dây đai an toàn</strong>: <strong>giữ chặt</strong> người ngồi trên ghế khi phanh gấp hoặc va chạm.' },
+    { ids: [294], tip: '<strong>Túi khí</strong>: giảm va đập và <strong>hấp thụ một phần lực va chạm</strong> bảo vệ đầu/ngực.' },
+    {
+      ids: [301, 302, 303, 304, 305, 307, 308, 309, 310, 311, 312, 340, 343],
+      tip: 'Quy tắc <strong>"Cấm Nhỏ thì Cấm Lớn – Cấm Lớn KHÔNG Cấm Nhỏ"</strong>: <strong>Xe gắn máy &lt; Mô tô &lt; Xe con &lt; Xe tải &lt; Máy kéo &lt; Rơ moóc</strong> (xe gắn máy không bị cấm bởi biển cấm mô tô hay ô tô).'
+    },
+    {
+      ids: [313, 314, 315, 316, 319, 320, 323, 324, 440, 443],
+      tip: 'Quy chuẩn mới: <strong>Cấm rẽ trái KHÔNG cấm quay đầu</strong>; <strong>Cấm quay đầu KHÔNG cấm rẽ trái</strong>. Chỉ biển vẽ cả 2 mũi tên mới cấm đồng thời rẽ trái và quay đầu.'
+    },
+    {
+      ids: [435, 436, 437, 438],
+      tip: 'Biển <strong>Hết mọi lệnh cấm</strong> (tròn trắng, 5 gạch chéo) xóa luôn cả <em>Tốc độ tối đa</em> và <em>Cấm vượt</em> — nhưng <strong>KHÔNG</strong> xóa biển <em>Tốc độ tối thiểu</em> (nền xanh).'
+    },
+    {
+      ids: [477, 478, 479, 480, 481, 482],
+      tip: 'Mẹo vạch kẻ đường: <strong>VÀNG = Ngược chiều</strong> (tim đường) | <strong>TRẮNG = Cùng chiều</strong>; <strong>Nét ĐỨT = Được đè</strong> | <strong>Nét LIỀN = Cấm đè</strong>.'
+    }
+  ];
+
+  const TIP_BY_ID = new Map();
+  for (const group of QUESTION_TIP_GROUPS) {
+    for (const id of group.ids) {
+      TIP_BY_ID.set(id, group.tip);
+    }
+  }
+
+  /**
+   * Trả về mẹo ghi nhớ ngắn gọn cho câu hỏi (nếu có), dùng chung cho Ôn tập & Thi thử.
+   */
+  window.getQuestionTip = function (q) {
+    if (!q) return null;
+    if (TIP_BY_ID.has(q.id)) {
+      return TIP_BY_ID.get(q.id);
+    }
+
+    const ans = (q.options && q.correct_option) ? (q.options[q.correct_option - 1] || '') : '';
+    const qText = q.question || '';
+
+    // Chương 6 (Sa hình): câu hỏi thứ tự xe / nhường đường / hướng đi
+    if (q.chapter === 6 && /thứ tự|nhường đường|đi trước|đi cuối|được phép đi|vòng xuyến/i.test(qText)) {
+      let tip = 'Thần chú Sa hình 5 bước: <strong>1. Nhất chớm</strong> → <strong>2. Nhì ưu</strong> (Hỏa-Sự-Công-Thương) → <strong>3. Tam đường</strong> (đường ưu tiên) → <strong>4. Tứ hướng</strong> (Phải trống → Rẽ phải → Đi thẳng → Rẽ trái).';
+      if (/vòng xuyến/i.test(qText)) {
+        tip += ' Có vòng xuyến: nhường xe từ bên <strong>TRÁI</strong>.';
+      }
+      return tip;
+    }
+
+    // Từ khóa vàng trong Chương 1 - 2
+    if (q.chapter <= 2 && q.id !== 97) {
+      if (/^(bị nghiêm cấm|nghiêm cấm|không được phép|không được vượt|không được quay đầu|không được lùi)/i.test(ans.trim())) {
+        return 'Mẹo từ khóa vàng: Khi đề hỏi về hành vi mất an toàn, phương án bắt đầu bằng <strong>"Bị nghiêm cấm"</strong> hoặc <strong>"Không được..."</strong> thường là đáp án đúng.';
+      }
+      if (/^(chấp hành|giảm tốc độ|về số thấp)/i.test(ans.trim())) {
+        return 'Mẹo từ khóa vàng: Các cụm từ ưu tiên an toàn như <strong>"Chấp hành..."</strong>, <strong>"Giảm tốc độ..."</strong>, <strong>"Về số thấp..."</strong> thường là đáp án đúng.';
+      }
+    }
+
+    return null;
+  };
+
+  /**
+   * Render khối HTML mẹo ghi nhớ để chèn vào hộp giải thích/kết quả.
+   */
+  window.renderQuestionTipHtml = function (q) {
+    const tip = window.getQuestionTip(q);
+    if (!tip) return '';
+    return `
+      <div class="question-tip-callout">
+        <strong><i class="fa-solid fa-wand-magic-sparkles"></i> Mẹo ghi nhớ nhanh:</strong>
+        <span>${tip}</span>
+      </div>
+    `;
+  };
+})();

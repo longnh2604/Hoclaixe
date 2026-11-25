@@ -215,6 +215,7 @@ const PracticeEngine = {
     const expBox = document.getElementById('practice-explanation-box');
     if (showFeedback) {
       const isCorrect = userAns === q.correct_option;
+      const tipHtml = window.renderQuestionTipHtml ? window.renderQuestionTipHtml(q) : '';
       expBox.className = `explanation-box ${isCorrect ? 'correct' : 'incorrect'}`;
       expBox.style.display = 'block';
       expBox.innerHTML = `
@@ -225,6 +226,7 @@ const PracticeEngine = {
           (Đáp án đúng: Ý ${q.correct_option})
         </h4>
         <p>${q.explanation}</p>
+        ${tipHtml}
       `;
     } else {
       expBox.style.display = 'none';
