@@ -85,6 +85,17 @@ const ExamEngine = {
     const history = window.App.getHistory();
     const exams = window.PREBUILT_EXAMS || [];
 
+    const latestCritical = history.filter(h => h.examId === 'critical-all').sort((a, b) => b.timestamp - a.timestamp)[0];
+    const totalCrits = (window.GPLX_QUESTIONS || []).filter(q => q.is_critical).length || 60;
+    let critStatusBadge = `<span class="exam-badge" style="background: #ef4444; color: #fff;">Bắt buộc 100%</span>`;
+    let critFooterInfo = `<i class="fa-regular fa-clock"></i> 40 phút (${totalCrits} câu)`;
+    if (latestCritical) {
+      critStatusBadge = latestCritical.passed
+        ? `<span class="exam-badge passed"><i class="fa-solid fa-check"></i> ĐẠT (${latestCritical.score}/${latestCritical.total})</span>`
+        : `<span class="exam-badge failed"><i class="fa-solid fa-xmark"></i> CHƯA ĐẠT (${latestCritical.score}/${latestCritical.total})</span>`;
+      critFooterInfo = `<span style="font-size: 0.78rem;">Thi ngày: ${new Date(latestCritical.timestamp).toLocaleDateString('vi-VN')}</span>`;
+    }
+
     let html = `
       <!-- Nút tạo đề thi ngẫu nhiên -->
       <div class="exam-card" style="border: 2px dashed var(--primary); background: var(--primary-light); cursor: pointer;" onclick="ExamEngine.startRandomExam()">
@@ -98,6 +109,21 @@ const ExamEngine = {
         <div class="exam-card-footer">
           <span><i class="fa-regular fa-clock"></i> 20 phút</span>
           <span class="btn btn-primary" style="padding: 6px 14px; font-size: 0.85rem;"><i class="fa-solid fa-play"></i> Bắt đầu</span>
+        </div>
+      </div>
+
+      <!-- Phần thi tổng hợp tất cả 60 câu điểm liệt -->
+      <div class="exam-card" style="border: 2px dashed #ef4444; background: var(--danger-light); cursor: pointer;" onclick="ExamEngine.startCriticalExam()">
+        <div class="exam-card-header">
+          <h4 style="color: #dc2626;"><i class="fa-solid fa-triangle-exclamation"></i> Tổng Hợp ${totalCrits} Câu Điểm Liệt</h4>
+          ${critStatusBadge}
+        </div>
+        <div class="exam-card-body">
+          <p>Thi thử trọn bộ <strong>${totalCrits} câu hỏi điểm liệt</strong> kèm mẹo ghi nhớ chi tiết cho từng câu. Yêu cầu đúng ${totalCrits}/${totalCrits}!</p>
+        </div>
+        <div class="exam-card-footer">
+          <span>${critFooterInfo}</span>
+          <span class="btn btn-danger" style="padding: 6px 14px; font-size: 0.85rem;"><i class="fa-solid fa-play"></i> Thi ngay</span>
         </div>
       </div>
     `;
@@ -164,6 +190,23 @@ const ExamEngine = {
     });
   },
 
+  startCriticalExam() {
+    const questions = (window.GPLX_QUESTIONS || [])
+      .filter(q => q.is_critical)
+      .sort((a, b) => a.id - b.id);
+    if (!questions.length) return;
+
+    this.initExamSession({
+      id: 'critical-all',
+      title: `Đề Tổng Hợp ${questions.length} Câu Điểm Liệt`,
+      description: `Tổng hợp toàn bộ ${questions.length} câu hỏi điểm liệt kèm mẹo ghi nhớ (Đạt ${questions.length}/${questions.length})`,
+      questions: questions,
+      isRandom: false,
+      totalSeconds: 40 * 60,
+      passScore: questions.length
+    });
+  },
+
   generateRandomExamQuestions() {
     const all = window.GPLX_QUESTIONS;
     
@@ -204,20 +247,26 @@ const ExamEngine = {
     return selected.sort((a, b) => a.id - b.id);
   },
 
-  initExamSession({ id, title, description, questions, isRandom }) {
+  initExamSession({ id, title, description, questions, isRandom, totalSeconds = 20 * 60, passScore = 27 }) {
     this.activeExam = {
       id,
       title,
       description,
       questions,
       isRandom,
+      passScore,
       currentIdx: 0,
       answers: {},    // { [qIdx]: optionNumber (1..4) }
       flagged: {},    // { [qIdx]: boolean }
-      totalSeconds: 20 * 60, // 20 minutes
-      remainingSeconds: 20 * 60,
+      totalSeconds,
+      remainingSeconds: totalSeconds,
       startTime: Date.now()
     };
+
+    const matrixTitleEl = document.getElementById('exam-matrix-title');
+    if (matrixTitleEl) {
+      matrixTitleEl.innerText = `Bảng câu hỏi (${questions.length} câu)`;
+    }
 
     // Switch view
     window.App.switchView('exam-active');
@@ -236,6 +285,20 @@ const ExamEngine = {
     if (this.timerInterval) clearInterval(this.timerInterval);
 
     const timerEl = document.getElementById('exam-timer');
+    const renderTimer = () => {
+      if (!this.activeExam || !timerEl) return;
+      const mins = Math.floor(this.activeExam.remainingSeconds / 60);
+      const secs = this.activeExam.remainingSeconds % 60;
+      const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      timerEl.innerHTML = `<i class="fa-regular fa-clock"></i> ${formatted}`;
+      if (this.activeExam.remainingSeconds <= 180) {
+        timerEl.classList.add('warning');
+      } else {
+        timerEl.classList.remove('warning');
+      }
+    };
+
+    renderTimer();
 
     this.timerInterval = setInterval(() => {
       if (!this.activeExam) {
@@ -244,19 +307,7 @@ const ExamEngine = {
       }
 
       this.activeExam.remainingSeconds--;
-
-      const mins = Math.floor(this.activeExam.remainingSeconds / 60);
-      const secs = this.activeExam.remainingSeconds % 60;
-      const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-
-      if (timerEl) {
-        timerEl.innerHTML = `<i class="fa-regular fa-clock"></i> ${formatted}`;
-        if (this.activeExam.remainingSeconds <= 180) { // under 3 mins
-          timerEl.classList.add('warning');
-        } else {
-          timerEl.classList.remove('warning');
-        }
-      }
+      renderTimer();
 
       if (this.activeExam.remainingSeconds <= 0) {
         clearInterval(this.timerInterval);
@@ -491,8 +542,10 @@ const ExamEngine = {
     });
 
     // Pass rule for B1:
-    // Score >= 27 / 30 AND NO CRITICAL QUESTIONS FAILED!
-    const passed = (correctCount >= 27) && !criticalFailed;
+    // Normal exam: Score >= 27 / 30 AND NO CRITICAL QUESTIONS FAILED!
+    // Critical exam: Score === total (60/60)
+    const requiredScore = typeof exam.passScore === 'number' ? exam.passScore : 27;
+    const passed = (correctCount >= requiredScore) && !criticalFailed;
 
     const result = {
       examId: exam.id,

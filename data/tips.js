@@ -306,7 +306,40 @@ window.GPLX_TIPS = [
     {
       ids: [477, 478, 479, 480, 481, 482],
       tip: 'Mẹo vạch kẻ đường: <strong>VÀNG = Ngược chiều</strong> (tim đường) | <strong>TRẮNG = Cùng chiều</strong>; <strong>Nét ĐỨT = Được đè</strong> | <strong>Nét LIỀN = Cấm đè</strong>.'
-    }
+    },
+    // Mẹo bổ sung cho các câu điểm liệt (giữ nguyên các câu đã có mẹo)
+    { ids: [17], tip: 'Thiết bị an toàn trẻ em: chọn tư thế <strong>NGỒI hoặc NẰM</strong> (loại ngay đáp án có chữ <em>"tư thế đứng"</em>).' },
+    { ids: [18], tip: 'Phân loại đường bộ theo chức năng: chọn phương án đầy đủ nhất có đủ cả <strong>"đường bên"</strong> và <strong>"đường nội bộ"</strong> (Ý 1).' },
+    { ids: [19], tip: 'Chỉ chọn hành vi nguy hiểm <strong>rải vật sắc nhọn, đổ chất trơn trượt</strong> (Ý 2) — xe đạp vẫn được đi quốc lộ nên loại "Cả hai ý".' },
+    { ids: [20, 23, 28, 30, 54, 59, 71, 143], tip: 'Cả 2 ý đều nêu rõ các hành vi vi phạm/đối tượng bắt buộc theo luật — gặp cặp câu này chọn ngay <strong>"Cả hai ý trên"</strong>.' },
+    { ids: [21], tip: 'Tổ chức đua xe chỉ được phép khi <strong>"Được cơ quan có thẩm quyền cấp phép"</strong> (từ khóa vàng).' },
+    { ids: [22], tip: 'Đua xe trái phép: chọn mức xử lý nặng nhất <strong>"xử lý hành chính hoặc xử lý hình sự"</strong> (không bao giờ chỉ nhắc nhở).' },
+    { ids: [27, 35, 58, 70, 107], tip: 'Cả 3 ý đều mô tả đầy đủ các trường hợp nghiêm cấm/phải giảm tốc an toàn — chọn ngay <strong>"Cả ba ý trên"</strong>.' },
+    { ids: [29], tip: 'Cấm cải tạo trái phép, <strong>tua đồng hồ km</strong>, đục sửa số khung/số máy (loại ý cải tạo phục vụ quốc phòng, an ninh).' },
+    { ids: [32], tip: 'Hành vi bị nghiêm cấm khi lái xe: <strong>lạng lách, đánh võng, rú ga liên tục</strong> (chạy sau 23h không bị cấm).' },
+    { ids: [45], tip: 'Xe sau xin vượt (đủ an toàn): <strong>giảm tốc + xi-nhan phải + đi sát lề phải</strong> để nhường đường.' },
+    { ids: [52], tip: 'Khi đang lái xe: cấm <strong>dùng tay cầm và sử dụng điện thoại</strong> (ý 2 nói về chở người cứu nạn là được phép).' },
+    { ids: [55], tip: 'Cấm quay đầu ngay <strong>"trên phần đường người đi bộ, cầu, cao tốc, đường sắt"</strong> — lưu ý phía trước/sau vạch người đi bộ không cấm nên loại "Cả hai ý".' },
+    { ids: [60], tip: 'Khoảng cách đỗ xe sát lề đường/vỉa hè bên phải: nhớ con số chuẩn <strong>0,25 mét</strong> (25 cm, bằng một gang tay).' },
+    { ids: [62], tip: 'Cấm dừng đỗ <strong>song song xe khác, đường cong/đầu dốc khuất tầm nhìn, bên trái đường 1 chiều</strong> (lề rộng ngoài đường xe chạy vẫn được đỗ).' },
+    { ids: [64, 65], tip: 'Xe máy bị cấm: <strong>buông 2 tay, đứng/nằm lái, kéo đẩy xe khác, quẹt chân chống</strong> — chọn ý mô tả đúng các hành vi nguy hiểm này (Ý 1).' },
+    { ids: [72], tip: 'Xe máy không được <strong>dàn hàng ngang, đi vào phần đường người đi bộ</strong> (ý 1 là chấp hành đúng luật nên loại "Cả hai ý").' },
+    { ids: [75], tip: 'Người ngồi sau không đội mũ bảo hiểm: <strong>Xử phạt CẢ người lái và người ngồi sau</strong>.' },
+    { ids: [84], tip: 'Chuyển hướng an toàn: chọn ý đầy đủ nhất <strong>"quan sát → giữ khoảng cách → giảm tốc → xi-nhan liên tục → chuyển dần làn"</strong> (tránh ý "nhanh chóng" hay "tăng tốc").' },
+    { ids: [91], tip: 'Đi từ đường nhánh/không ưu tiên: phải <strong>nhường xe trên đường ưu tiên từ BẤT KỲ hướng nào tới</strong>.' },
+    { ids: [94], tip: 'Nhường đường cho <strong>xe ưu tiên ĐANG làm nhiệm vụ</strong> (có tín hiệu) và đoàn xe tang — loại ý 1 vì ghi <em>"không có tín hiệu ưu tiên"</em>.' },
+    { ids: [101], tip: 'Xe hỏng/tai nạn trên đường sắt: phải <strong>NGAY LẬP TỨC báo hiệu dừng tàu</strong> (không bỏ mặc xe hay tự sửa).' },
+    { ids: [115], tip: 'Đi quá lối ra trên cao tốc: tuyệt đối cấm quay đầu/lùi — phải <strong>tiếp tục đi thẳng và rẽ ở lối ra tiếp theo</strong>.' },
+    { ids: [199], tip: 'Gặp tai nạn giao thông: chuẩn đạo đức lái xe là <strong>dừng xe, hỗ trợ nạn nhân và báo cơ quan chức năng</strong>.' },
+    { ids: [209], tip: 'Khởi hành số sàn: phải <strong>đạp côn HẾT hành trình → vào số 1</strong> trước rồi mới nhả từ từ 1/2 côn (loại ý nhả côn trước khi vào số).' },
+    { ids: [213], tip: 'Xuống dốc dài: bắt buộc <strong>về số thấp</strong> để ghì động cơ (cấm lên số cao hay về số 0 thả trôi).' },
+    { ids: [216], tip: 'Rẽ phải an toàn: <strong>bật xi-nhan trước → giảm tốc → quan sát trước, sau, bên phải</strong> (loại ý lấn sang trái hay tăng tốc).' },
+    { ids: [227], tip: 'Biểu tượng vòng tròn đỏ có chữ <strong>(P) / (!)</strong>: báo <strong>đang sử dụng phanh đỗ</strong> (phanh tay).' },
+    { ids: [228], tip: 'Biểu tượng <strong>bình dầu có giọt dầu nhỏ</strong>: cảnh báo <strong>áp suất dầu bôi trơn ở mức thấp</strong>.' },
+    { ids: [233], tip: 'Tiết kiệm nhiên liệu: bảo dưỡng định kỳ, kiểm tra áp suất lốp và đi tốc độ phù hợp — chọn <strong>"Cả hai ý trên"</strong>.' },
+    { ids: [242], tip: 'Phanh xe máy hiệu quả nhất: <strong>giảm hết ga, bóp ĐỒNG THỜI cả phanh trước và phanh sau</strong>.' },
+    { ids: [246], tip: 'Khi lùi xe: phải <strong>quan sát trái, phải, phía sau, có tín hiệu và lùi tốc độ phù hợp</strong> (loại mọi ý ghi <em>"tốc độ nhanh"</em>).' },
+    { ids: [258], tip: 'Tay ga xe máy dùng để chạy tới và điều tiết công suất/tốc độ (xe máy không có số lùi) → chọn <strong>"Ý 1 và ý 2"</strong>.' }
   ];
 
   const TIP_BY_ID = new Map();

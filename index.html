@@ -232,11 +232,14 @@
             Mỗi đề gồm <strong>30 câu hỏi</strong>, thời gian làm bài <strong>20 phút</strong>. Đạt khi đúng từ <strong>27/30 câu</strong> trở lên và <strong>KHÔNG ĐƯỢC SAI CÂU ĐIỂM LIỆT</strong>.
           </p>
         </div>
-        <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
           <label class="toggle-switch-label" title="Hiển thị đúng/sai và giải thích ngay sau mỗi lần chọn đáp án">
             <input type="checkbox" id="exam-list-instant-toggle" style="width: 16px; height: 16px; cursor: pointer;">
             <span>Hiện đáp án ngay khi chọn</span>
           </label>
+          <button class="btn btn-danger" onclick="ExamEngine.startCriticalExam()">
+            <i class="fa-solid fa-triangle-exclamation"></i> Thi 60 Câu Điểm Liệt
+          </button>
           <button class="btn btn-primary" onclick="ExamEngine.startRandomExam()">
             <i class="fa-solid fa-shuffle"></i> Tạo Đề Ngẫu Nhiên
           </button>
@@ -318,10 +321,10 @@
           </div>
         </div>
 
-        <!-- Right: Matrix of 30 questions -->
+        <!-- Right: Matrix of questions -->
         <div class="exam-side-panel">
           <div class="matrix-header">
-            <h4>Bảng câu hỏi (30 câu)</h4>
+            <h4 id="exam-matrix-title">Bảng câu hỏi (30 câu)</h4>
             <p>Bấm số câu để chuyển nhanh</p>
           </div>
 
